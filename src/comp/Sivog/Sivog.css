@@ -1,0 +1,11 @@
+#f{
+    padding-top: 16%;
+    
+
+}
+#subject,#city,#min{
+    padding-left: 15%;
+}
+.btn-default {
+    box-shadow: 1px 2px 5px #000000;   
+}
