@@ -1,24 +1,31 @@
-
+import { ToggleButton, TextField } from "@mui/material"
 
 export const NewMenager=()=>{
 
     return(<>
      {<form>      
-          <input type="text"/>
-           <label> ת.ז</label>
-           
+          <TextField
+            type="text"
+            label="ת.ז"
+          ></TextField>                    
            <br></br>
            <br></br>
-           <input type="text"/>
-           <label>שם</label>
-           
+           <TextField
+            type="text"
+            label="שם"
+          ></TextField>                      
            <br></br>
            <br></br>
-           <input type="text"/>
-           <label>טלפון</label>
-    
-         <button type="submit" >סיים</button>
-        {/* onClick={()=>setFmenager(true)} */}
+           <TextField
+            type="text"
+            label="טלפון"
+          ></TextField>   
+           <ToggleButton
+           style={{color:"blue"}}
+                type="submit"
+               
+         >סיים</ToggleButton>
+         {/* onClick={()=>setFmenager(true)} */}
             </form>}
         </>)
     }

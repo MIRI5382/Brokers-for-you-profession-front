@@ -1,3 +1,5 @@
+import { CheckBox } from "@mui/icons-material"
+import { ToggleButton } from "@mui/material"
 import { useEffect, useState } from "react"
 
 export const ShowAll = () => {
@@ -7,7 +9,6 @@ export const ShowAll = () => {
 
     const getAllSubject = async () => {
         fetch(serviceURL)
-            // במקרה של הצלחה
             .then((response) => {
                 debugger    
                 return response.json()
@@ -20,13 +21,7 @@ export const ShowAll = () => {
                 // יצירת מערך עם כל הכותרות
                 data && data?.length > 0 && setDataNames(Object.keys(data[0]))
             })
-
-            // 'https://localhost:7061/api/SubjectControler/GetAllSubject'
-            // 'https://localhost:7061/api/SubjectControler/GetAllSubject/AllSubject'
-            // במקרה של כשלון
             .catch((e) => console.log(e))
-        // בכל מקרה
-        // .finally((e) => console.log(e))
     }
 
     useEffect(() => { getAllSubject() }, [])
@@ -37,7 +32,7 @@ export const ShowAll = () => {
         data.map(d=> dataNames.map(n=>n==1&&<button>{data[d].n}</button>)) 
 
           : <div class="loader"></div>}
-          {/*{data && data.length > 0 ?
+          {data && data.length > 0 ?
             <table>
                 <tr>
                     {
@@ -54,11 +49,17 @@ export const ShowAll = () => {
                         </tr>
                     )
                 }
-
-
             </table>
-            : <div class="loader"></div>} */}
-
+            : <div class="loader"></div>}
+ <ToggleButton
+    value="check"
+    elected={data}
+    onChange={() => {
+    //   setSelected(!selected);
+     }}
+      >
+    {/* <CheckBox>✔</CheckBox> */}<CheckBox></CheckBox>
+    </ToggleButton> 
 
 
 

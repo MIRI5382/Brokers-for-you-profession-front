@@ -1,45 +1,98 @@
 import { useState } from "react"
 import { NewTime } from "./NewTime"
+import { Button, InputLabel, Select, TextField } from "@mui/material"
+import { CheckBox, LibraryBooks} from "@mui/icons-material"
+import { MenuItem } from "@mui/material"
+import { ToggleButton } from "@mui/material"
 export const NewCourse=()=>{
    
-    
+  let selectedL=[ "פרונטלי", "דגטלי" ]
+  let selectedS=["בסיסיית", "בינונית", "גבוה" ]
   const[time,setTime]=useState(false)
+  const[selectSort,setSelectSort]=useState("")
+  const[selectedAge,setSelectedAge]=useState("")
+
+const handleChangeL=(e)=>{
+    setSelectSort(e.target.value)
+}
+  const handleChange = (e) => {
+    setSelectedAge(e.target.value)
+}
+
+   
+  
+
+ 
     return(<>
     <div id="newCours">
-     {<form>    
-      
-      
-          <input type="text"/>
-           <label> שם קורס</label>
+     {!time&&<LibraryBooks style={{width:"8%",height:"12%"}}></LibraryBooks>}
+     {!time&&<form component="form" >                
+          <TextField 
+            type="text"
+            label="שם קורס"
+             ></TextField>           
+           <br></br>
+           <br></br>
+           <TextField 
+            type="date"
+            label="תאריך התחלה קרוב"
+             ></TextField>             
+           <br></br>
+           <br></br>
+           <TextField 
+            type="date"
+            label="תאריך סיום קרוב"
+             ></TextField>  
            
-           <br></br>
-           <br></br>
-           <input type="text"/>
-           <label>תאריך התחלה קרוב</label>
-           
-           <br></br>
-           <br></br>
-           <input type="text"/>
-           <label>תאריך סיום קרוב</label>
   
            <br></br>
            <br></br>
-           <select id="min" name="min">  
-             <option >בסיסיית</option>
-             <option >בינונית</option>
-             <option >גבוה</option> 
-           </select>        
-           <label>רמה</label>
-  
+           <InputLabel id="demo-simple-select-label">רמה</InputLabel>
+           
+           <Select
+               labelId="demo-simple-select-label"
+               id="demo-simple-select"
+               value={selectedAge}
+               label="Lavel"
+               style={{width:"30%"}} 
+               onChange={handleChange}         >
+               {
+                   selectedS && selectedS.length > 0
+                   && selectedS.map(p =><MenuItem value={p}>{p}</MenuItem>)                  
+               } 
+           </Select> 
+     
            <br></br>
            <br></br>
-           <select id="min" name="min">  
-             <option >פרונטלי</option>
-             <option >דגטלי</option> 
-           </select>        
-           <label>סוג הפעלת הקורס</label>
-    
-         <button type="submit" onChange={()=>setTime(true)}>סיים</button>
+           <InputLabel id="demo-simple-select-label">סוג הפעלת הקורס</InputLabel>
+           <Select
+              labelId="demo-simple-select-label"
+              id="demo-simple-select"
+              value={selectSort}
+              label="Sort"
+              style={{width:"30%"}}
+              onChange={handleChangeL}
+            >
+           {selectedL&& selectedL.length>0&&
+              selectedL.map(p=><MenuItem value={p}>{p}</MenuItem>)
+           }
+           </Select>
+           <br></br>
+           <br></br>
+           {/* <Button 
+           type="submit" 
+           onChange={()=>{
+            setTime(true);
+           }}
+            variant="contained" >
+        Login
+      </Button> */}
+           <ToggleButton
+           style={{color:"blue"}}
+                type="submit"
+                onChange={() => {
+                    setTime(true);
+         }}>Login</ToggleButton>
             </form>}
             {time&&<NewTime/>}
             </div>
