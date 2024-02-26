@@ -1,16 +1,18 @@
-// import { Provider } from "react-redux";
-import"./App.css"
-import {Head} from './comp/Head/Head';
-
-
-
+import { BrowserRouter } from "react-router-dom";
+import "./App.css"
+import { NavBar } from "./comp/NavBar";
+import { MyRouting } from "./comp/MyRouting";
+import { Head } from "./comp/Head/Head";
 
 function App() {
 
   return (
     <>
-    <Head></Head>
-   
+    <BrowserRouter>
+    <NavBar></NavBar>
+       {/* <Head></Head> */}
+       <MyRouting></MyRouting>
+    </BrowserRouter>
     </>
   );
 }
