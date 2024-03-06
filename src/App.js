@@ -3,6 +3,7 @@ import "./App.css"
 import { NavBar } from "./comp/NavBar";
 import { MyRouting } from "./comp/MyRouting";
 import { Head } from "./comp/Head/Head";
+import { NewSubject } from "./comp/New/NewSubject";
 
 function App() {
 
@@ -12,6 +13,7 @@ function App() {
     <NavBar></NavBar>
        {/* <Head></Head> */}
        <MyRouting></MyRouting>
+       
     </BrowserRouter>
     </>
   );
