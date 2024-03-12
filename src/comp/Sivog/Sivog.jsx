@@ -1,15 +1,18 @@
-import { Margin, Merge, Search } from "@mui/icons-material";
+import { Search } from "@mui/icons-material";
 import { Box, Button, InputLabel, MenuItem, Modal, Select, ToggleButton } from "@mui/material";
 import { useEffect, useState } from "react";
 
 
-export const Sivog = ({ showModal, onToggle }) => {
+export const Sivog = () => {
+
     const [data, setData] = useState(null)
     const [dataAll, setDataAll] = useState(null)
     const [selectCtegury, setSelectCtegury] = useState("")
     const [selectMin, setSelectMin] = useState("")
     const [selectCity, setSelectCity] = useState("")
     const min = ["בת", "בן"]
+    const sivogCity = [];
+    const sivogCategory = [];
     const handleChangeCity = (e) => {
         setSelectCity(e.target.value)
     }
@@ -32,18 +35,43 @@ export const Sivog = ({ showModal, onToggle }) => {
             })
             .catch((e) => console.log(e))
     }
+
     const getAllSubject = async () => {
+        debugger
         fetch(serviceURL)
             .then((response) => {
                 return response.json()
             })
             .then((dataAll) => {
                 setDataAll(dataAll)
+                debugger
+                // dataAll.map(d =>sivogCity.push(d.city))
+                //sivogCity=Set(sivogCity)
+                console.log(sivogCity)
+                // sivogCity=new Set(dataAll.map(d => d.city));
+                // sivogCategory=new Set(dataAll.map(d => d.categury));
+                // for (let i = 0; i < sivogCity.length-1; i++) {            
+                //     for (let j = 0; j < i; j++) {
+                //         if (sivogCity[i] == sivogCity[j])
+                //         {
+                //             debugger
+                //             sivogCity.pop(sivogCity[i])
+                //         }
+                //     }
+                // }
             })
             .catch((e) => console.log(e))
     }
+
+    // if (dataAll && dataAll.length > 0) {
+    //     dataAll.map(d => sivogCity.push(d.city))
+    // }
+    // if (sivogCity && sivogCity.length > 0) {
+    //     sivogCity = new Set(sivogCity)
+    // }
+
     useEffect(() => { getAllSubject() }, [])
-    //const IntroModal = ({ showModal, onToggle }) => {
+
     return (<div style={{ paddingLeft: "850px" }}>
 
 
@@ -66,7 +94,6 @@ export const Sivog = ({ showModal, onToggle }) => {
             }}
         >
             <form id="f">
-
                 <InputLabel id="demo-simple-select-label">עיר</InputLabel>
                 <Select
                     labelId="demo-simple-select-label"
@@ -76,8 +103,17 @@ export const Sivog = ({ showModal, onToggle }) => {
                     style={{ width: "30%" }}
                     onChange={handleChangeCity}>
                     {
-                        dataAll && dataAll.length > 0 &&
-                        dataAll.map(p => <MenuItem value={p}>{p.city}</MenuItem>)
+                        // dataAll&&dataAll.length>0&&
+                        // dataAll.map(d =>sivogCity.push(d.city))&&
+                        //<p>hev sivogCity</p>
+                     dataAll && dataAll.length > 0 &&
+                            dataAll.map(d => sivogCity.push(d.city))
+                        &&
+                        sivogCity && sivogCity.length > 0&&
+                            sivogCity.push(new Set(sivogCity))
+                        &&
+                        sivogCity && sivogCity.length > 0 &&
+                        sivogCity.map(p => <MenuItem value={p}>{p}</MenuItem>)
                     }
                 </Select>
                 <br></br>
@@ -107,8 +143,9 @@ export const Sivog = ({ showModal, onToggle }) => {
                     onChange={handleChangeCtegury}
                 >
                     {
-                        dataAll && dataAll.length > 0 &&
-                        dataAll.map(p => <MenuItem value={p}>{p.categury}</MenuItem>)
+                        
+                        sivogCategory && sivogCategory.length > 0 &&
+                        sivogCategory.map(p => <MenuItem value={p}>{p}</MenuItem>)
                     }
                 </Select>
                 <br></br><br></br>
@@ -123,10 +160,10 @@ export const Sivog = ({ showModal, onToggle }) => {
         {
             data && (data.length > 0 ?
                 data.map(p => <Button>{p}</Button>)
-                :<div>
-            <h1>לא נמצא מקצוע הכולל את כל הסינונים המבוקשים ,😪</h1>
-            <h1>ניתן לחפש ע"י פרמטרים שונים </h1>
-            <h1>או להמתין שתתעדכן  המערכת במקצוע מבוקש</h1></div>)
+                : <div>
+                    <h1>לא נמצא מקצוע הכולל את כל הסינונים המבוקשים ,😪</h1>
+                    <h1>ניתן לחפש ע"י פרמטרים שונים </h1>
+                    <h1>או להמתין שתתעדכן  המערכת במקצוע מבוקש</h1></div>)
 
         }
 

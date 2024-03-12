@@ -1,13 +1,12 @@
 
 import { Button, Table, ToggleButton } from "@mui/material"
 import { useEffect, useState } from "react"
-
+import { DataAll, TablShowItem } from "./TablShowItem";
+import stayl from "../comp/stayl.css"
 export const ShowAll = () => {
     const serviceURL = `https://localhost:7061/api/SubjectControler/GetAllSubject`;
     const [data, setData] = useState()
     const [dataNames, setDataNames] = useState()
-    const [all, setAll] = useState(false)
-
     // const getData = async () => {
     //     debugger
     //     const f = await getAllSubject()
@@ -31,26 +30,15 @@ export const ShowAll = () => {
         {data && data.length > 0 &&
             <div style={{ display: 'flex', flexDirection: 'row', width: "80px", height: "100px" }}>
                 {data.map(x =>
-                    <div id="allSubject" style={{ display: "flex", flexDirection: "row", paddingTop: "20px", paddingLeft: "10px" }}>
+                    <div id="allSubject">
                         <Button
-                            onClick={(e) => setAll(true)}
-                            style={{ height: "60px", width: "120px", backgroundColor: "cadetblue", color: "burlywood", fontSize: "25px" }}
+                            onClick={()=>TablShowItem(x)}
+                            style={{display:"flex",flexWrap:"wrap", height: "60px", width: "120px", backgroundColor: "cadetblue", color: "burlywood", fontSize: "25px" }}
                         >{x.subjectName}
                         </Button>
                     </div>)}
             </div>
+            
         }
-        {all && <Table
-            title="ijoij"
-        >
-            <tr>
-                <td>hfghg</td>
-                <td>rrrr</td>
-            </tr>
-
-
-        </Table>}
-
     </div>)
-
 }

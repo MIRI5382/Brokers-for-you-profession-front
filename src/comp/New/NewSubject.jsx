@@ -1,116 +1,145 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { NewCourse } from "./NewCourse"
 import { SubjectOutlined } from "@mui/icons-material"
 import { InputLabel, MenuItem, Select, TextField, ToggleButton } from "@mui/material"
-import { FormControl } from "@mui/material"
 import { NewMenager } from "./NewMenager"
-import { Link } from "react-router-dom"
+import { stayl } from "../../comp/stayl.css"
+import axios from "axios"
 
 export const NewSubject = () => {
-  const [UpDateSubject,setUpDateSubject]=useState(false);
-  const [finishP,setFinishP]=useState(false);
-  const [finishN,setFinishN]=useState(false);
-  const [finishM,setFinishM]=useState(false);
-  const [finishL,setFinishL]=useState(false);
-  const [finishC,setFinishC]=useState(false);
-  const [myerror,setMyError]=useState({errorName:"",errorMin:"",errorLoungth:0,errorCity:"",errorPun:""})
+  const [UpDateSubject, setUpDateSubject] = useState(false);
   const selected = ["boy", "girl"];
   const [fmcourse, setfmcourc] = useState(false)
   const [mnager, setMnager] = useState(false)
   const [select, setSelect] = useState("")
-  const errors={};
+  const [mydata, setmydata] = useState({})
+  const [myerror, setMyError] = useState({})
   const handleChange = (e) => {
     setSelect(e.target.value)
+    setItemSubject({...itemSubject,sortStudents:e.target.value}) ;
   }
   const valiC = (values) => {
-    if(!values.value)
-    {
-      errors.city = 'Required';
-       setFinishC(false)
-    }    
-    else
-    {
-      setMyError({ ...myerror, errorCity: errors.city })
-      setFinishC(true)
-    }       
+    if (!values.target.value)
+      setMyError({ ...myerror, errorCity: "Required" })
+    else {
+      setMyError({ ...myerror, errorCity: "" })
+      setItemSubject({...itemSubject,city:values.target.value}) ;
+    }
   }
   const valiL = (values) => {
-    if(!values.value)
-    {
-      errors.loungth = 'Required';
-      setFinishL(false)
-    }    
-    else
-    {
-      setMyError({ ...myerror, errorLoungth: errors.loungth })
-      setFinishL(true)
-    }       
+    
+    if (!values.target.value)
+      setMyError({ ...myerror, errorLoungth: "Required" })
+    else {
+      setMyError({ ...myerror, errorLoungth: "" })
+      setItemSubject({...itemSubject,lengthOf:values.target.value}) ;
+    }
   }
-  const valiM= (values) => {
-    if(!values.value)
-    {
-      errors.min = 'Required';
-       setFinishM(false)
-    }    
-    else
-    {
-      setMyError({ ...myerror, errorMin: errors.min })
-      setFinishM(true)
-    }       
+  const valiS = (values) => {
+    if (!values.target.value)
+      setMyError({ ...myerror, errorSort: "Required" })
+    else {
+      setMyError({ ...myerror, errorSort: "" })
+      setItemSubject({...itemSubject,sortStudents:values.target.value}) ;
+    }
   }
   const valiN = (values) => {
-    if(!values.value)
-    {
-      errors.name = 'Required';
-       setFinishN(false)
-    }    
-    else
-    {
-      setMyError({ ...myerror, errorName: errors.name })
-      setFinishN(true)
-    }       
+    if (!values.target.value)
+      setMyError({ ...myerror, errorName: "Required" })
+    else {
+      setMyError({ ...myerror, errorName: "" })
+      setItemSubject({...itemSubject,subjectName:values.target.value}) ;
+    }
   }
-
-    const valiPunMen = (values) => {   
-      if (!values.value) {
-          errors.pun = 'Required';
-          setFinishP(false);
-      } else if (!/^[0-9]\w{8,9}$/i.test(values.value)) {
-          errors.pun = 'Pun isnt ok,fix';
-          setFinishP(false);
-      }
-      setMyError({ ...myerror, errorPun: errors.pun })
-      setFinishP(true);
+  const valiPunMen = (values) => {
+    if (!values.target.value)
+      setMyError({ ...myerror, errorPun: "Required" })
+    else if (!/^[0-9]\w{8,9}$/i.test(values.target.value)) 
+    {
+      setMyError({ ...myerror, errorPun: "Pun isnt ok,fix" });
+      setItemSubject({...itemSubject,contactManPhone:values.target.value}) ;
+    }
+    else setMyError({ ...myerror, errorPun: "" });
   };
-  
+  const vluePric=(e)=>{
+      setItemSubject({...itemSubject,price:e.target.value}) ;
+  }
+  const vluePlice=(e)=>{
+    setItemSubject({...itemSubject,place:e.target.value}) ;
+}
+const valinumin=(e)=>{
+    setItemSubject({...itemSubject,maxNumInscribed:e.target.value}) ;
+}
+const valinamemen=(e)=>{
+    setItemSubject({...itemSubject,contactMan:e.target.value}) ;
+}
+  const [itemSubject,setItemSubject] =useState( 
+  { 
+
+      "codeSubject": 0,
+      "subjectName": null,
+      "sortStudents": null,
+      "price": 0,
+      "place": null,
+      "city": null,
+      "tests": null,
+      "lengthOf": 0,
+      "contactMan": null,
+      "contactManPhone": null,
+      "maxNumInscribed": 0,
+      "numInscribed": null,
+      "categury": "null",
+      "sCourses": [],
+      "sInscribed": [],
+      "sGivenCourse": null 
+  })
+  const erors=()=>{
+    setMyError({ ...myerror, errorPun: " " });
+    setMyError({ ...myerror, errorName: " " });
+    setMyError({ ...myerror, errorMin: " " });
+    setMyError({ ...myerror, errorLoungth: " " });
+    setMyError({ ...myerror, errorCity: " " });
+  }
+const pustSubject=async()=>{
+  debugger
+  axios.get(`https://localhost:7061/api/SubjectControler/PostSubject`,itemSubject)
+  .then(res => {
+      const myData = res.data
+      setmydata({ myData })
+      console.log(mydata)
+      setfmcourc(true);
+  })
+}
+useEffect(() => { erors() }, [])
+
   return (<div style={{ paddingLeft: "650px" }}>
     <div id="newSubject">
-      <p>new subject component</p>
-
       {/* <AccountCircle style={{width:"10%",height:"15%"}}></AccountCircle> */}
       {!fmcourse && <h1>טופס מקצוע</h1>}
       {!fmcourse && <SubjectOutlined style={{ width: "10%", height: "15%" }}></SubjectOutlined>}
       {!fmcourse &&
         //<FormControl fullWidth>           
         <form id="newSubject">
-           {/* {UpDateSubject&&<label>{data.sortStodent}</label>} */}
+          {/* {UpDateSubject&&<label>{data.sortStodent}</label>} */}
+          {myerror.errorName && <label>{myerror.errorName}</label>}
           <TextField
             type="text"
             label="שם מקצוע"
-            onChange={(e)=>valiN(e.target)}
+            onChange={(e) => valiN(e)}
             error={myerror.errorName}
           > {/* {UpDateSubject&&data.name} */}</TextField>
           <br></br>
           <br></br>
+          {myerror?.errorMin&& <label id="lablError">{myerror.errorMin}</label>}
           <InputLabel id="demo-simple-select-label">מין הנרשמים </InputLabel>
           <Select
             labelId="demo-simple-select-label"
             id="demo-simple-select"
             value={select}
             label="sortStudent"
-            style={{ width: "18%" }}       
+            style={{ width: "18%" }}
             onChange={handleChange}>
-              {/* &&(e)=>valiM(e.target) */}
+            {/* &&(e)=>valiS(e) */}
             {
               selected && selected.length > 0
               && selected.map(p => <MenuItem value={p}>{p}</MenuItem>)
@@ -120,21 +149,25 @@ export const NewSubject = () => {
           <br></br>
           <br></br>
           <TextField
-            type="text"
+            type="number"
             label="מחיר "
+            onChange={(e)=>vluePric(e)}
           > {/* {UpDateSubject&&data.price} */}</TextField>
           <br></br>
           <br></br>
           <TextField
             type="text"
             label="מקום פעילות"
+            value={itemSubject.place}
+            onChange={(e)=>vluePlice(e)}
           > {/* {UpDateSubject&&data.plec} */}</TextField>
           <br></br>
           <br></br>
+          {myerror?.errorCity && <label id="lablError">{myerror.errorCity}</label>}
           <TextField
             type="text"
             label="עיר "
-            onChange={(e)=>valiC(e.target)}
+            onChange={(e) => valiC(e)}
             error={myerror.errorCity}
           > {/* {UpDateSubject&&data.city} */}</TextField>
 
@@ -143,14 +176,16 @@ export const NewSubject = () => {
           <TextField
             type="text"
             label="קובץ מבחן"
+            value={itemSubject.tests}
           > {/* {UpDateSubject&&data.test} */}</TextField>
 
           <br></br>
           <br></br>
+          {!myerror?.errorLoungth && <label id="lablError">{myerror.errorLoungth}</label>}
           <TextField
             type="text"
             label="אורך שנות הלימוד"
-            onChange={(e)=>valiL(e.target)}
+            onChange={(e) => valiL(e)}
             error={myerror.errorLoungth}
           > {/* {UpDateSubject&&data.longth} */}</TextField>
 
@@ -159,15 +194,18 @@ export const NewSubject = () => {
           <TextField
             type="text"
             label="שם איש קשר"
+            value={itemSubject.contactMan}
+             onChange={(e) => valinamemen(e)}
           > {/* {UpDateSubject&&data.namemen} */}</TextField>
 
           <br></br>
           <br></br>
+          {myerror?.errorPun && <label id="lablError">{myerror.errorPun}</label>}
           <TextField
             type="text"
             label="טלפון איש קשר"
-            onChange={(e)=>valiPunMen(e.target)}          
-            error={errors.errorPun}
+            onChange={(e) => valiPunMen(e)}
+            error={myerror.errorPun}
           > {/* {UpDateSubject&&data.punmen} */}</TextField>
 
           <br></br>
@@ -175,22 +213,25 @@ export const NewSubject = () => {
           <TextField
             type="text"
             label="מספר משתתפים מקסימלי"
+            value={itemSubject.maxNumInscribed}
+             onChange={(e) => valinumin(e)}
           > {/* {UpDateSubject&&data.numincrebed} */}</TextField>
 
           <br></br>
           <br></br>
+         {/* {myerror.errorPun=""&&  */}
           <ToggleButton
-          style={{color:"blue"}}
-          type="submit"
-          onClick={() => {
-            setfmcourc(true);
-         }}>הוסף מקצוע</ToggleButton>
+            style={{ color: "blue" }}
+            type="submit"    
+            onClick={() => 
+              pustSubject()            
+            }>הוסף מקצוע</ToggleButton>
           <ToggleButton
-          style={{color:"blue"}}
-          type="submit"
-          onClick={() => {
-            setMnager(true);
-         }}> דלג לשמירה</ToggleButton>                
+            style={{ color: "blue" }}
+            type="submit"
+            onClick={() => {
+              pustSubject();
+            }}>דלג לשמירה</ToggleButton>
 
         </form>}
       {/* <ul>
@@ -199,8 +240,8 @@ export const NewSubject = () => {
       </ul> */}
 
 
-    {mnager&&<NewMenager/>}
-    {fmcourse&&<NewCourse/>}
+      {/* {mnager && <NewMenager />}
+      {fmcourse && <NewCourse />} */}
 
     </div>
 
