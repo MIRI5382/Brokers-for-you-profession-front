@@ -83,6 +83,7 @@ export const NewCourse = () => {
             {!time &&<h1>טופס קורס</h1> }
             {!time && <LibraryBooks style={{ width: "8%", height: "12%" }}></LibraryBooks>}
             {!time && (!agen || agen) && <form component="form" >
+            <label style={{color:"red"}}>{myerror.errorName}</label>
                 <TextField
                     type="text"
                     label="שם קורס"
@@ -91,6 +92,7 @@ export const NewCourse = () => {
                 >{/* {UpDateCours&&data.courc.name} */}</TextField>
                 <br></br>
                 <br></br>
+                <label style={{color:"red"}}>{myerror.errorStart}</label>
                 <TextField
                     type="date"
                     label="תאריך התחלה קרוב"
@@ -100,6 +102,7 @@ export const NewCourse = () => {
                 
                 <br></br>
                 <br></br>
+                <label style={{color:"red"}}>{myerror.errorEnd}</label>
                 <TextField
                     type="date"
                     label="תאריך סיום קרוב"
@@ -125,6 +128,7 @@ export const NewCourse = () => {
 
                 <br></br>
                 <br></br>
+                <label style={{color:"red"}}>{myerror.errorSor}</label>
                 <InputLabel id="demo-simple-select-label">סוג הפעלת הקורס</InputLabel>
                 <Select
                     labelId="demo-simple-select-label"

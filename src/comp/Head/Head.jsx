@@ -3,7 +3,7 @@ import "./Head.css"
 import { Box, Button } from "@mui/material"
 import axios from "axios"
 import { useState } from "react"
-import { TablShowItem } from "../TablShowItem"
+import { TablShowItem } from "../tables/TablShowItem"
 
 export const Head = () => {
     debugger

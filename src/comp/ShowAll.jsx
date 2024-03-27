@@ -1,44 +1,57 @@
 
 import { Button, Table, ToggleButton } from "@mui/material"
 import { useEffect, useState } from "react"
-import { DataAll, TablShowItem } from "./TablShowItem";
+import { DataAll, TablShowItem } from "./tables/TablShowItem";
 import stayl from "../comp/stayl.css"
-export const ShowAll = () => {
-    const serviceURL = `https://localhost:7061/api/SubjectControler/GetAllSubject`;
-    const [data, setData] = useState()
-    const [dataNames, setDataNames] = useState()
-    // const getData = async () => {
-    //     debugger
-    //     const f = await getAllSubject()
-    //     debugger
-    //     setData(f);
-    // }
+import { X } from "@mui/icons-material";
+import { useDispatch, useSelector } from "react-redux";
+import { getAllSubject } from "../redux/API/subjects";
 
-    const getAllSubject = async () => {
-        fetch(serviceURL)
-            .then((response) => {
-                return response.json()
-            })
-            .then((data) => {
-                console.log(data)
-                setData(data)
-            })
-            .catch((e) => console.log(e))
-    }
-    useEffect(() => { getAllSubject() }, [])
-    return (<div style={{ direction: "ltr" }}>
-        {data && data.length > 0 &&
-            <div style={{ display: 'flex', flexDirection: 'row', width: "80px", height: "100px" }}>
-                {data.map(x =>
+export const ShowAll = () => {
+    const [dataNames, setDataNames] = useState()
+    const mydata = [
+        {
+
+            "codeSubject": 10,
+            "subjectName": "ראיתי חשבון",
+            "sortStudents": "boy",
+            "price": 19000,
+            "place": "מרכז רוח",
+            "city": "ירושלים",
+            "tests": "mytast.txt",
+            "lengthOf": 3,
+            "contactMan": "אבי",
+            "contactManPhone": "053364125",
+            "maxNumInscribed": 50,
+            "numInscribed": 0,
+            "categury": "ראית חשבון",
+        }
+    ]
+    const [movToTable, setmovToTable] = useState({})
+    const subjects = useSelector(store => store.subjects.subjects);
+    const dispatch = useDispatch();
+
+    useEffect(() => {
+        if (!subjects)
+            dispatch(getAllSubject());
+        console.log()
+    })
+    const mov = []
+    return (<div style={{ direction: "rtl" }}>
+        {subjects && subjects.length > 0 &&
+            <div style={{ paddingRight: "5%", marginRight: "right", display: 'flex', flexDirection: 'row', width: "80px", height: "100px" }}>
+                {subjects.map(x =>
                     <div id="allSubject">
                         <Button
-                            onClick={()=>TablShowItem(x)}
-                            style={{display:"flex",flexWrap:"wrap", height: "60px", width: "120px", backgroundColor: "cadetblue", color: "burlywood", fontSize: "25px" }}
+                            onClick={() => setmovToTable({ x })}
+                            style={{ display: "flex", flexWrap: "wrap", height: "60px", width: "120px", backgroundColor: "cadetblue", color: "burlywood", fontSize: "25px" }}
                         >{x.subjectName}
                         </Button>
                     </div>)}
             </div>
-            
+
         }
+        {movToTable && movToTable.x && mov.push(movToTable.x)}
+        {mov.map(p => <TablShowItem props={p}></TablShowItem>)}
     </div>)
 }

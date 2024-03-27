@@ -48,7 +48,8 @@ export const NewTime=()=>{
        {!fmenager&&<DateRange style={{width:"10%",height:"15%"}}></DateRange>}   
        {!fmenager&&<form>    
         {/* {UpDateCours&&<label>{data.courc.tins.hour}</label>} */} 
-        <TextField
+       
+        <label style={{color:"red"}}>{myerror.errorHour}</label> <TextField
             type="number"
             label="שעה"
             onChange={(e) => valiH(e.target)}
@@ -56,8 +57,8 @@ export const NewTime=()=>{
         >{/* {UpDateCours&&data.courc.tims.hour} */}</TextField>               
              <br></br>
              <br></br>
-             <InputLabel id="demo-simple-select-label">רמה</InputLabel>
-           
+             <label style={{color:"red"}}>{myerror.errorDay}</label>
+           <InputLabel id="demo-simple-select-label">יום</InputLabel>
            <Select
                labelId="demo-simple-select-label"
                id="demo-simple-select"
