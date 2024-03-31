@@ -6,9 +6,13 @@ import { NewMenager } from "./NewMenager"
 import { stayl } from "../../comp/stayl.css"
 import axios from "axios"
 import { PustSubject } from "../../utils/subjects"
+import { useSelector } from "react-redux"
 
 export const NewSubject = ({ props }) => {
-
+  debugger
+  const allSivog = useSelector(s => s.subjects.sivogs)
+ const allCategury=allSivog.categries;
+//  allCategury.push("אחר");
   const [UpDateSubject, setUpDateSubject] = useState(false);
   ifUpdate();
   function ifUpdate() {
@@ -21,7 +25,7 @@ export const NewSubject = ({ props }) => {
   const [finish, setFinish] = useState()
   const [mnager, setMnager] = useState(false)
   const [select, setSelect] = useState("")
-  const [myerror, setMyError] = useState({ errorName: " ", errorCity: " ", errorLoungth: " ", errorPun: " ", errorMin: " " })
+  const [myerror, setMyError] = useState({ errorCategory:" ",errorName: " ", errorCity: " ", errorLoungth: " ", errorPun: " ", errorMin: " " })
   const [ok, setOk] = useState()
   function nologin() {
     debugger
@@ -40,6 +44,11 @@ export const NewSubject = ({ props }) => {
     setSelect(e.target.value)
     setMyError({ ...myerror, errorMin: '' })
     setItemSubject({ ...itemSubject, sortStudents: e.target.value });
+  }
+  const handleChangeCaterogy = (e) => {
+    setSelect(e.target.value)
+    setMyError({ ...myerror, errorCategory: '' })
+    setItemSubject({ ...itemSubject, categury: e.target.value });
   }
   const valiC = (values) => {
     if (!values.target.value)
@@ -139,7 +148,6 @@ export const NewSubject = ({ props }) => {
             label="sortStudent"
             style={{ width: "18%" }}
             onChange={handleChange}>
-            {/* &&(e)=>valiS(e) */}
             {
               selected && selected.length > 0
               && selected.map(p => <MenuItem value={p}>{p}</MenuItem>)
@@ -178,16 +186,22 @@ export const NewSubject = ({ props }) => {
             label="קובץ מבחן"
             value={itemSubject.tests}
           >  {UpDateSubject && props.test} </TextField>
-
-          {/* <br></br>
-          <br></br>
-          {!myerror?.errorLoungth && <label id="lablError">{myerror?.errorLoungth}</label>}
-          <TextField
-            type="text"
-            label="קטגוריה"
-            onChange={(e) => valiL(e)}
-            error={myerror?.errorLoungth}
-          >  {UpDateSubject && props.longth} </TextField> */}
+          <InputLabel id="demo-simple-select-label">קטגוריה*</InputLabel>
+          <Select
+            labelId="demo-simple-select-label"
+            id="demo-simple-select"
+            value={allCategury}
+            label="kategory"
+            style={{ width: "18%" }}
+            onChange={handleChange}>
+            {
+              console.log("categries" +allCategury)&&
+              allCategury
+              && allCategury.push("אחר")
+              && allCategury.map(p => <MenuItem value={p}>{p}</MenuItem>)
+            }
+            {UpDateSubject && props.categury}
+          </Select>
 
           <br></br>
           <br></br>

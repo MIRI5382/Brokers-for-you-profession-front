@@ -20,7 +20,6 @@ export const Sivog = () => {
     const [wasSivog, setWasSivog] = useState(false);
 
     const GetAllSubjectsBySivog = () => {
-debugger
         const newSubjectsToShow = allSubjects
             .filter(s => (s => selectMin == '' || s.min == selectMin)
             &&( selectCtegury == '' || s.categury == selectCtegury)
