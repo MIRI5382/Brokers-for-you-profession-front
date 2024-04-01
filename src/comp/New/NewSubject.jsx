@@ -27,18 +27,18 @@ export const NewSubject = ({ props }) => {
   const [select, setSelect] = useState("")
   const [myerror, setMyError] = useState({ errorCategory:" ",errorName: " ", errorCity: " ", errorLoungth: " ", errorPun: " ", errorMin: " " })
   const [ok, setOk] = useState()
-  function nologin() {
-    debugger
+  const [result,setresult]=useState();
+  async function nologin() {
     if (myerror.errorName == '' &&
       myerror.errorCity == '' &&
       myerror.errorLoungth == '' &&
       myerror.errorPun == '' &&
-      myerror.errorMin == '') {
-      setFinish(false);
-      PustSubject(itemSubject)
+      myerror.errorMin == '') { 
+        setresult(await PustSubject(itemSubject))
+      if(result>0)
+        setFinish(false);
     }
     else setFinish(true);
-
   }
   const handleChange = (e) => {
     setSelect(e.target.value)
@@ -130,7 +130,8 @@ export const NewSubject = ({ props }) => {
         <form id="newSubject">
           <h1>טופס מקצוע<SubjectOutlined style={{ width: "10%", height: "15%" }}></SubjectOutlined></h1>
           {UpDateSubject && <label>{props.sortStodent}</label>}
-          {myerror?.errorName && <label>{myerror?.errorName}</label>}
+          {myerror?.errorName && <label>{myerror?.
+          errorName}</label>}
           <TextField
             type="text"
             label="שם מקצוע"
@@ -267,8 +268,8 @@ export const NewSubject = ({ props }) => {
       {finish && <p style={{ color: "red" }}>יש לסיים למלא את הפרטים הניצרכים כנדרש</p>}
       {/* {!finish&&PustSubject(itemSubject)} */}
       {/* {fmcourse || !finish && } */}
-      {/* {!fmcourse && <p>המקצוע נשמר בהצלחה ,במקום </p>} */}
-      {/* {fmcourse&&PustSubject(itemSubject)-sucsess&&<NewCourse />} */}
+      {!finish &&fmcourse&& <p>המקצוע נשמר בהצלחה ,במקום {result}</p>}
+      {fmcourse&&!finish&& <NewCourse data={result}/>}
       {/* {mnager&&PustSubject(itemSubject)-sucsess&&<NewMenager />} */}
       {/*{!mydata > 0 && <p>הוכנסו נתונים שגוים😢</p>} */}
 
