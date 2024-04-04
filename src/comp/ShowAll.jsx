@@ -11,7 +11,6 @@ export const ShowAll = () => {
     const [dataNames, setDataNames] = useState()
     const mydata = [
         {
-
             "codeSubject": 10,
             "subjectName": "ראיתי חשבון",
             "sortStudents": "boy",
@@ -29,19 +28,21 @@ export const ShowAll = () => {
     ]
     const [movToTable, setmovToTable] = useState({})
     const subjects = useSelector(store => store.subjects.subjects);
+    console.log("subjects"+{subjects})
     const dispatch = useDispatch();
-
+    
     useEffect(() => {
         if (!subjects)
-            dispatch(getAllSubject());
-        console.log()
+            dispatch(getAllSubject());       
     })
     const mov = []
     return (<div style={{ direction: "rtl" }}>
         {subjects && subjects.length > 0 &&
             <div style={{  marginRight: "right", display: 'flex', flexDirection: 'row' }}>
-                {subjects.map(x =>
+                {subjects?.map(x =>
+                    
                     <div id="allSubject">
+                        {console.log(x.subjectName)}
                         <Button
                             onClick={() => setmovToTable({ x })}
                             style={{ display: "flex", backgroundColor: "cadetblue", color: "burlywood", fontSize: "25px" }}
@@ -51,7 +52,7 @@ export const ShowAll = () => {
             </div>
 
         }
-        {movToTable && movToTable.x && mov.push(movToTable.x)}
-        {mov.map(p => <TablShowItem props={p}></TablShowItem>)}
+        {movToTable && movToTable.x && mov?.push(movToTable.x)}
+        {mov?.map(p => <TablShowItem props={p}></TablShowItem>)}
     </div>)
 }

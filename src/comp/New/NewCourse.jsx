@@ -138,7 +138,7 @@ export const NewCourse = (data) => {
           onChange={handleChange}>
           {
             selectedS && selectedS.length > 0
-            && selectedS.map(p => <MenuItem value={p}>{p}</MenuItem>)
+            && selectedS?.map(p => <MenuItem value={p}>{p}</MenuItem>)
           }
           {UpDateCours && data.courc.lavel}
         </Select>

@@ -36,7 +36,7 @@ export const Head = () => {
                 </Button>
             </div>
         </div>
-        {myData && (myData.length > 0 ? myData.map(p => <Button>{p}</Button>):
+        {myData && (myData.length > 0 ? myData?.map(p => <Button>{p}</Button>):
           <Box
           sx={{
               position: "absolute",

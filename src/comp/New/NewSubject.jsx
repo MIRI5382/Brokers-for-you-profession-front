@@ -10,9 +10,9 @@ import { useSelector } from "react-redux"
 
 export const NewSubject = ({ props }) => {
   debugger
-  const allSivog = useSelector(s => s.subjects.sivogs)
- const allCategury=allSivog.categries;
-//  allCategury.push("אחר");
+  const allCategury = useSelector(s => s.subjects.sivogs.categries)
+  // const allCategury = allSivog.categries;
+  //  allCategury.push("אחר");
   const [UpDateSubject, setUpDateSubject] = useState(false);
   ifUpdate();
   function ifUpdate() {
@@ -23,24 +23,29 @@ export const NewSubject = ({ props }) => {
   const selected = ["boy", "girl"];
   const [fmcourse, setfmcourc] = useState(false)
   const [finish, setFinish] = useState()
+  const [other, setother] = useState(false)
   const [mnager, setMnager] = useState(false)
   const [select, setSelect] = useState("")
-  const [myerror, setMyError] = useState({ errorCategory:" ",errorName: " ", errorCity: " ", errorLoungth: " ", errorPun: " ", errorMin: " " })
+  const [myerror, setMyError] = useState({ errorCategory: " ", errorName: " ", errorCity: " ", errorLoungth: " ", errorPun: " ", errorMin: " " })
   const [ok, setOk] = useState()
-  const [result,setresult]=useState();
+  const [result, setresult] = useState();
   async function nologin() {
     if (myerror.errorName == '' &&
       myerror.errorCity == '' &&
       myerror.errorLoungth == '' &&
       myerror.errorPun == '' &&
-      myerror.errorMin == '') { 
-        setresult(await PustSubject(itemSubject))
-      if(result>0)
+      myerror.errorMin == '') {
+      setresult(await PustSubject(itemSubject))
+      if (result > 0)
         setFinish(false);
     }
     else setFinish(true);
   }
   const handleChange = (e) => {
+    if(e.target.value=="אחר")
+    { 
+       setother(true)    
+    }
     setSelect(e.target.value)
     setMyError({ ...myerror, errorMin: '' })
     setItemSubject({ ...itemSubject, sortStudents: e.target.value });
@@ -131,7 +136,7 @@ export const NewSubject = ({ props }) => {
           <h1>טופס מקצוע<SubjectOutlined style={{ width: "10%", height: "15%" }}></SubjectOutlined></h1>
           {UpDateSubject && <label>{props.sortStodent}</label>}
           {myerror?.errorName && <label>{myerror?.
-          errorName}</label>}
+            errorName}</label>}
           <TextField
             type="text"
             label="שם מקצוע"
@@ -151,7 +156,7 @@ export const NewSubject = ({ props }) => {
             onChange={handleChange}>
             {
               selected && selected.length > 0
-              && selected.map(p => <MenuItem value={p}>{p}</MenuItem>)
+              && selected?.map(p => <MenuItem value={p}>{p}</MenuItem>)
             }
             {UpDateSubject && props.sortStodent}
           </Select>
@@ -188,21 +193,22 @@ export const NewSubject = ({ props }) => {
             value={itemSubject.tests}
           >  {UpDateSubject && props.test} </TextField>
           <InputLabel id="demo-simple-select-label">קטגוריה*</InputLabel>
-          <Select
+          {!other?<Select
             labelId="demo-simple-select-label"
             id="demo-simple-select"
-            value={allCategury}
+            value={select}
             label="kategory"
             style={{ width: "18%" }}
             onChange={handleChange}>
             {
-              console.log("categries" +allCategury)&&
               allCategury
-              && allCategury.push("אחר")
-              && allCategury.map(p => <MenuItem value={p}>{p}</MenuItem>)
+              && allCategury.map(p =>         
+                <MenuItem value={p}>{p}</MenuItem>
+              )
             }
+            <MenuItem value={"אחר"}>אחר</MenuItem>
             {UpDateSubject && props.categury}
-          </Select>
+          </Select>:<TextField></TextField>}
 
           <br></br>
           <br></br>
@@ -268,8 +274,8 @@ export const NewSubject = ({ props }) => {
       {finish && <p style={{ color: "red" }}>יש לסיים למלא את הפרטים הניצרכים כנדרש</p>}
       {/* {!finish&&PustSubject(itemSubject)} */}
       {/* {fmcourse || !finish && } */}
-      {!finish &&fmcourse&& <p>המקצוע נשמר בהצלחה ,במקום {result}</p>}
-      {fmcourse&&!finish&& <NewCourse data={result}/>}
+      {!finish && fmcourse && <p>המקצוע נשמר בהצלחה ,במקום {result}</p>}
+      {fmcourse && !finish && <NewCourse data={result} />}
       {/* {mnager&&PustSubject(itemSubject)-sucsess&&<NewMenager />} */}
       {/*{!mydata > 0 && <p>הוכנסו נתונים שגוים😢</p>} */}
 

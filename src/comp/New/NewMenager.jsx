@@ -1,48 +1,55 @@
+import { Person } from "@mui/icons-material";
 import { ToggleButton, TextField } from "@mui/material"
 import { useState } from "react";
+import { PustMenager } from "../../redux/API/givenSubject";
 //import { useForm } from "react-hook-form";
-export const NewMenager=()=>{
+export const NewMenager=({data})=>{
+    debugger
     const [UpDateMenager,setUpDateMenager]=useState(false);
-    const [myerror,setMyerror]=useState({errorTz:"",errorPun:""});
+    const [myerror,setMyerror]=useState({errorTz:" ",errorPun:" "});
     const [finishP,setFinishP]=useState(false);
     const [finishT,setFinishT]=useState(false);
+    const [result,setresult]=useState();
     const errors={};
     const valiTz = (values) => {   
         if (!values.value) {
-            errors.tz = 'Required';
-            setFinishT(false);
-        } else if (!/^[0-9]\w{8}$/i.test(values.value)) {
-            errors.tz = 'Tz isnt ok,fix';
-            setFinishT(false);
+            errors.tz = 'Required';       
+        } else if (!/^[0-9]\w{8}$/i.test(values.value)) 
+            errors.tz = 'Tz isnt ok,fix';      
+        else{
+            errors.tz = '';
+            setMenager({...menager,tzGivenCourses:values.value})
         }
-        setMyerror({ ...myerror, errorTz: errors.tz })
-        setFinishT(true);
+        setMyerror({ ...myerror, errorTz: errors.tz })        
     };
     const valiPun = (values) => {   
-        if (!values.value) {
+        if (!values.value) 
             errors.pun = 'Required';
-            setFinishP(false);
-        } else if (!/^[0-9]\w{8,9}$/i.test(values.value)) {
+        else if (!/^[0-9]\w{8,9}$/i.test(values.value)) 
             errors.pun = 'Pun isnt ok,fix';
-            setFinishP(false);
+        else{
+            errors.pun = '';
+            setMenager({...menager,phoneOfGivenCourses:values.value})
         }
-        setMyerror({ ...myerror, errorPun: errors.pun })
-        setFinishP(true);
+        setMyerror({ ...myerror, errorPun: errors.pun })        
     };
- // hook form
-//  const {
-//     formState: { errors },
-//   } = useForm({
-//     defaultValues: {
-//       firstName: "",
-//       lastName: "",
-//       email: "",
-//       password: "",
-//     },
-//   });
+const [menager,setMenager]=useState({
+    "tzGivenCourses": "string",
+    "nameOfGivenCourses": "string",
+    "phoneOfGivenCourses": "string",
+    "codeSubject": data
+  })
+ async function pust(){
+    console.log(menager)
+    debugger
+    if(myerror.errorPun==''&&
+       myerror.errorTz=='')
+      setresult(await PustMenager(menager))      
+  }
     return(<div>
-     <h1>טופס מנהל</h1>
+     
        { <form> 
+          <h1>טופס מנהל למקצוע {data}<Person></Person></h1>
           <label style={{color:"red"}}>{myerror.errorTz}</label>
           <br></br>
           {/* {UpDateCours&&<label>{data.Menager.tz}</label>} */}
@@ -51,19 +58,20 @@ export const NewMenager=()=>{
             label="ת.ז"
             onChange={(e) => valiTz(e.target)}
             error={myerror.errorTz}
-            //error={errors.email ? true : false}
-            //helperText={errors.email && "Enter a valid tz address"}
           ></TextField>                    
            <br></br>
            <br></br>
            <TextField
             type="text"
-            label="שם"
+            label="שם"            
+            onChange={(e)=>{
+                debugger 
+                setMenager({...menager,nameOfGivenCourses:e.target.value})
+            }}
           >{/* {UpDateCours&&data.Menager.name} */}</TextField>                      
            <br></br>
            <br></br>
            <label style={{color:"red"}}>{myerror.errorPun}</label>
-           <br></br><br></br>
            <TextField
             type="text"
             label="טלפון"
@@ -71,12 +79,14 @@ export const NewMenager=()=>{
             error={myerror.errorPun}
           >{/* {UpDateCours&&data.Menager.pun} */}</TextField> 
           <br></br><br></br>   
-         
-         {/* onClick={()=>setFmenager(true)} */}
+
             </form>}
-            {finishP&&finishT&&<ToggleButton
+            {<ToggleButton
              style={{color:"blue"}}
-             type="submit"                                    
+             type="submit"    
+             onClick={pust}                                
              >סיים</ToggleButton>}
+        {result&&result==1&&<p>המנהל התוסף בהצלחה</p>}
+        {result&&result==0&&<p>המנהל לא הצליח להתוסף ,נסה שנית</p>}
         </div>)
     }

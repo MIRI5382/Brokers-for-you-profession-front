@@ -64,7 +64,7 @@ export const NewTime = (props) => {
         onChange={handleChange}>
         {
           selectedD && selectedD.length > 0
-          && selectedD.map(p => <MenuItem value={p}>{p}</MenuItem>)
+          && selectedD?.map(p => <MenuItem value={p}>{p}</MenuItem>)
         }
         {/* {UpDateCours&&data.courc.tins.day} */}
       </Select>

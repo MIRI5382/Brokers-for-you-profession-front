@@ -10,8 +10,10 @@ import { TableSivog } from "../tables/TableSivog";
 
 
 export const Sivog = () => {
+    debugger
     const dispatch = useDispatch();
     const sivogs = useSelector(s => s.subjects.sivogs)
+    console.log(sivogs)
     const allSubjects = useSelector(s => s.subjects.subjects)
     const [subjectsToShow, setSubjectsToShow] = useState(allSubjects);
     const [selectCtegury, setSelectCtegury] = useState('')
@@ -21,7 +23,7 @@ export const Sivog = () => {
 
     const GetAllSubjectsBySivog = () => {
         const newSubjectsToShow = allSubjects
-            .filter(s => (s => selectMin == '' || s.min == selectMin)
+            ?.filter(s => (s => selectMin == '' || s.min == selectMin)
             &&( selectCtegury == '' || s.categury == selectCtegury)
             && (selectCity == '' || s.city == selectCity)
             )
@@ -73,7 +75,7 @@ export const Sivog = () => {
                         value={selectMin}
                         label="מין"
                         style={{ width: "30%" }}
-                        onChange={(e) => { setSelectMin(e.target.value) }}
+                        onChange={(e) => {setSelectMin(e.target.value) }}
                     >
                         {
                             sivogs && sivogs.min.map(p => <MenuItem value={p}>{p}</MenuItem>)
