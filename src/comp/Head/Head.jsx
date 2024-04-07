@@ -4,17 +4,31 @@ import { Box, Button } from "@mui/material"
 import axios from "axios"
 import { useState } from "react"
 import { TablShowItem } from "../tables/TablShowItem"
+import { ByotyfulAlert } from "../ByotifulAlert"
 
 export const Head = () => {
     debugger
-    const [myData, setData] = useState("")
-    const newSubject = async () => {
+    const [myDataNew, setDataNew] = useState([])
+    const [inew, setNew] = useState(false)
+    const [iclos, setclos] = useState(false)
+    const [myDataClos, setDataClos] = useState([])
+    const subjectClos = async () => {
         axios.get(`https://localhost:7061/api/SubjectControler/SubjectClos`)
-            .then(res => {
-                const myData = res.data
-                setData({ myData })
+            .then(async res => {
+                const myData =await res.data
+                debugger
+                setDataClos({ ...myData })
+                
             })
+            console.log(myDataClos)
     }
+    const newSubject = async () => {  
+         try{                
+            setDataNew(await  axios.get(`https://localhost:7061/api/SubjectControler/NewSubject`))                
+            }catch(e){
+               return e}
+    }
+    
     return (<div>
         <div id="HeadRash"style={{display:"flex"}} >
         
@@ -22,7 +36,10 @@ export const Head = () => {
                 <Button
                     type="button"
                     style={{ width: "500px", height: "300px", backgroundColor: "black", fontSize: "50px", color: "firebrick" }}
-                    onClick={() => newSubject()}
+                    onClick={() => {
+                        debugger 
+                        // subjectClos()
+                        setclos(true)}}
                 >
                     מקצועות שסוגרים רישום
                 </Button>
@@ -31,36 +48,20 @@ export const Head = () => {
                 <Button
                     type="button"
                     style={{ width: "500px", height: "300px", backgroundColor: "black", color: "lightseagreen", fontSize: "50px" }}
+                    onClick={() =>{debugger
+                     newSubject()
+                    setNew(true)}}
                 >
                     מקצועות חדשים שהתוספו
                 </Button>
             </div>
         </div>
-        {myData && (myData.length > 0 ? myData?.map(p => <Button>{p}</Button>):
-          <Box
-          sx={{
-              position: "absolute",
-              top: "50%",
-              left: "50%",
-              transform: "translate(-50%, -50%)",
-              width: "90%",
-              margin: "auto",
-              maxWidth: 450,
-              bgcolor: "#ffffff",
-              outline: "none",
-              borderRadius: 3,
-              minHeight: 150,
-              p: 3,
-              textAlign: "center",
-              color:"blue",
-              boxShadow: `5px 5px 10px #67787f, -5px -5px 10px #637c66`,
-          }}
-         >
-                   <p> ! כל המקצועות פתוחים לרשום</p>
+        {iclos&&(myDataClos && myDataClos.length > 0 ? myDataClos?.map(p => <Button>{p}</Button>):
+        <ByotyfulAlert message={"  ! כל המקצועות פתוחים לרשום⏳מהרי להרשם למקצוע הרצוי לפני שנועלים את הרישום "}
+        ></ByotyfulAlert>)}
+{inew&&myDataNew.data&&myDataNew.data.length > 0 && myDataNew?.data?.map(p => <Button>{p}</Button>)}
+{/* :<ByotyfulAlert message={"כל המקצעות ישנים"}></ByotyfulAlert>) */}
 
-            ⏳מהרי להרשם למקצוע הרצוי לפני שנועלים את הרישום 
-            
-   </Box>)}
     </div>)
 }
 
