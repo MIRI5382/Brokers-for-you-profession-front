@@ -24,7 +24,7 @@ export const Head = () => {
     }
     const newSubject = async () => {  
          try{                
-            setDataNew(await  axios.get(`https://localhost:7061/api/SubjectControler/NewSubject`))                
+            setDataNew(await axios.get(`https://localhost:7061/api/SubjectControler/NewSubject`))                
             }catch(e){
                return e}
     }
@@ -57,10 +57,15 @@ export const Head = () => {
             </div>
         </div>
         {iclos&&(myDataClos && myDataClos.length > 0 ? myDataClos?.map(p => <Button>{p}</Button>):
-        <ByotyfulAlert message={"  ! כל המקצועות פתוחים לרשום⏳מהרי להרשם למקצוע הרצוי לפני שנועלים את הרישום "}
+       
+       <ByotyfulAlert message={"  ! כל המקצועות פתוחים לרשום⏳מהרי להרשם למקצוע הרצוי לפני שנועלים את הרישום "}
         ></ByotyfulAlert>)}
-{inew&&myDataNew.data&&myDataNew.data.length > 0 && myDataNew?.data?.map(p => <Button>{p}</Button>)}
-{/* :<ByotyfulAlert message={"כל המקצעות ישנים"}></ByotyfulAlert>) */}
+        
+{inew&&myDataNew.data&&(myDataNew.data.length > 0 ? myDataNew?.data?.map(p =>console.log(p.categury) &&<Button
+value={p.categury}
+
+>{p.categury}</Button>)
+ :<ByotyfulAlert message={"כל המקצעות ישנים"}></ByotyfulAlert>) }
 
     </div>)
 }

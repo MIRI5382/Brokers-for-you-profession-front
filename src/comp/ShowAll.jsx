@@ -38,18 +38,19 @@ export const ShowAll = () => {
     const mov = []
     return (<div style={{ direction: "rtl" }}>
         {subjects && subjects.length > 0 &&
-            <div style={{  marginRight: "right", display: 'flex', flexDirection: 'row' }}>
+             <div style={{display: "flex",flexWrap: "wrap"}}>
                 {subjects?.map(x =>
                     
                     <div id="allSubject">
-                        {console.log(x.subjectName)}
+                       { 
                         <Button
                             onClick={() => setmovToTable({ x })}
                             style={{ display: "flex", backgroundColor: "cadetblue", color: "burlywood", fontSize: "25px" }}
-                        >{x.subjectName}
-                        </Button>
-                    </div>)}
-            </div>
+                        >{x.subjectName}{console.log({x})}
+                        </Button>}
+                   </div>
+                    )}
+             </div>
 
         }
         {movToTable && movToTable.x && mov?.push(movToTable.x)}

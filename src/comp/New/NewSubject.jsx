@@ -11,14 +11,12 @@ import { useSelector } from "react-redux"
 export const NewSubject = ({ props }) => {
   debugger
   const allCategury = useSelector(s => s.subjects.sivogs.categries)
-  // const allCategury = allSivog.categries;
-  //  allCategury.push("אחר");
   const [UpDateSubject, setUpDateSubject] = useState(false);
   ifUpdate();
+ 
   function ifUpdate() {
-
-    if (props != null)
-      setUpDateSubject(true)
+    if (props != null&&!UpDateSubject)    
+      setUpDateSubject(true)             
   }
   const selected = ["boy", "girl"];
   const [fmcourse, setfmcourc] = useState(false)
@@ -134,7 +132,8 @@ export const NewSubject = ({ props }) => {
       {!fmcourse &&
         <form id="newSubject">
           <h1>טופס מקצוע<SubjectOutlined style={{ width: "10%", height: "15%" }}></SubjectOutlined></h1>
-          {UpDateSubject && <label>{props.sortStodent}</label>}
+          {UpDateSubject && <label>קוד {props.codeSubject}</label>}
+          <br></br>
           {myerror?.errorName && <label>{myerror?.
             errorName}</label>}
           <TextField
@@ -142,7 +141,8 @@ export const NewSubject = ({ props }) => {
             label="שם מקצוע"
             onChange={(e) => valiN(e)}
             error={myerror?.errorName}
-          >  {UpDateSubject && props.name} </TextField>
+            value={UpDateSubject? props.subjectName:""}
+          ></TextField>
           <br></br>
           <br></br>
           {myerror?.errorMin && <label id="lablError">{myerror?.errorMin}</label>}
@@ -150,7 +150,7 @@ export const NewSubject = ({ props }) => {
           <Select
             labelId="demo-simple-select-label"
             id="demo-simple-select"
-            value={select}
+            value={select||UpDateSubject ? props.sortStudents:""}
             label="sortStudent"
             style={{ width: "18%" }}
             onChange={handleChange}>
@@ -158,7 +158,6 @@ export const NewSubject = ({ props }) => {
               selected && selected.length > 0
               && selected?.map(p => <MenuItem value={p}>{p}</MenuItem>)
             }
-            {UpDateSubject && props.sortStodent}
           </Select>
           <br></br>
           <br></br>
@@ -166,15 +165,16 @@ export const NewSubject = ({ props }) => {
             type="number"
             label="מחיר "
             onChange={(e) => vluePric(e)}
-          >  {UpDateSubject && props.price} </TextField>
+            value={UpDateSubject? props.price:""}
+          ></TextField>
           <br></br>
           <br></br>
           <TextField
             type="text"
             label="מקום פעילות"
-            value={itemSubject.place}
-            onChange={(e) => vluePlice(e)}
-          >  {UpDateSubject && props.plec} </TextField>
+            value={itemSubject.place||UpDateSubject? props.place:""}
+            onChange={(e) => vluePlice(e)}     
+          ></TextField>
           <br></br>
           <br></br>
           {myerror?.errorCity && <label id="lablError">{myerror?.errorCity}</label>}
@@ -183,20 +183,21 @@ export const NewSubject = ({ props }) => {
             label="עיר "
             onChange={(e) => valiC(e)}
             error={myerror?.errorCity}
-          >  {UpDateSubject && props.city} </TextField>
+            value={UpDateSubject? props.city:""}
+          ></TextField>
 
           <br></br>
           <br></br>
           <TextField
             type="text"
             label="קובץ מבחן"
-            value={itemSubject.tests}
-          >  {UpDateSubject && props.test} </TextField>
+            value={itemSubject.tests||UpDateSubject ? props.tests:""}
+          ></TextField>
           <InputLabel id="demo-simple-select-label">קטגוריה*</InputLabel>
           {!other?<Select
             labelId="demo-simple-select-label"
             id="demo-simple-select"
-            value={select}
+            value={select||UpDateSubject ? props.categury=="null"?"":props.categury:""}
             label="kategory"
             style={{ width: "18%" }}
             onChange={handleChange}>
@@ -207,7 +208,6 @@ export const NewSubject = ({ props }) => {
               )
             }
             <MenuItem value={"אחר"}>אחר</MenuItem>
-            {UpDateSubject && props.categury}
           </Select>:<TextField></TextField>}
 
           <br></br>
@@ -218,16 +218,17 @@ export const NewSubject = ({ props }) => {
             label="אורך שנות הלימוד"
             onChange={(e) => valiL(e)}
             error={myerror?.errorLoungth}
-          >  {UpDateSubject && props.longth} </TextField>
+            value={UpDateSubject? props.lengthOf:""}
+          >  {UpDateSubject && props.lengthOf} </TextField>
 
           <br></br>
           <br></br>
           <TextField
             type="text"
             label="שם איש קשר"
-            value={itemSubject.contactMan}
+            value={itemSubject.contactMan||UpDateSubject ? props.contactMan:""}
             onChange={(e) => valinamemen(e)}
-          > {UpDateSubject && props.namemen} </TextField>
+          ></TextField>
 
           <br></br>
           <br></br>
@@ -237,16 +238,17 @@ export const NewSubject = ({ props }) => {
             label="טלפון איש קשר"
             onChange={(e) => valiPunMen(e)}
             error={myerror?.errorPun}
-          >  {UpDateSubject && props.punmen} </TextField>
+            value={UpDateSubject? props.contactManPhone:""}
+          ></TextField>
 
           <br></br>
           <br></br>
           <TextField
             type="text"
             label="מספר משתתפים מקסימלי"
-            value={itemSubject.maxNumInscribed}
+            value={itemSubject.maxNumInscribed||UpDateSubject ? props.maxNumInscribed:""}
             onChange={(e) => valinumin(e)}
-          > {UpDateSubject && props.numincrebed}</TextField>
+          ></TextField>
 
           <br></br>
           <br></br>
