@@ -61,11 +61,10 @@ export const Head = () => {
        <ByotyfulAlert message={"  ! כל המקצועות פתוחים לרשום⏳מהרי להרשם למקצוע הרצוי לפני שנועלים את הרישום "}
         ></ByotyfulAlert>)}
         
-{inew&&myDataNew.data&&(myDataNew.data.length > 0 ? myDataNew?.data?.map(p =>console.log(p.categury) &&<Button
-value={p.categury}
-
->{p.categury}</Button>)
- :<ByotyfulAlert message={"כל המקצעות ישנים"}></ByotyfulAlert>) }
+{inew&&(myDataNew.data&&myDataNew.data.length > 0 ? myDataNew?.data?.map(p =>console.log(p.categury) &&<Button
+                                                                         value={p.categury}
+                                                                         >{p.categury}</Button>)
+ :<ByotyfulAlert message={"כל המקצעות ישנים"}></ByotyfulAlert>)}
 
     </div>)
 }

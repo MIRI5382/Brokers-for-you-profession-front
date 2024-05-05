@@ -107,11 +107,8 @@ export const Sivog = () => {
             <div>
                 {
                     wasSivog && subjectsToShow && (subjectsToShow.length > 0 ?
-                        <TableSivog props={subjectsToShow}></TableSivog>
-                        // subjectsToShow.map(p => <TableSivog props={p}></TableSivog>
-                        // )
-                        :
-                        <Box
+                        <TableSivog props={subjectsToShow}></TableSivog>                       
+                        :<Box
                             sx={{
                                 position: "absolute",
                                 top: "50%",
