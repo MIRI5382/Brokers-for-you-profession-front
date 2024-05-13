@@ -1,0 +1,72 @@
+import {Box, ToggleButton } from "@mui/material"
+import { Times } from "./Times"
+import { useState } from "react"
+import { ByotyfulAlert } from "../ByotifulAlert"
+import { Add } from "@mui/icons-material"
+import { NewTime } from "../New/NewTime"
+import { useSelector } from "react-redux"
+
+export const  Courss = ({ props }) => {
+    debugger
+    const oneC=[];
+    const[cod,setcod]  = useState(null) ;
+    const isgive = useSelector(s => s.subjects.isGiveSubject)
+    const corcs = ({ props })
+    const [tims, setShowTimes] = useState(false);
+    const [addtims, setAddTimes] = useState(false);
+    debugger
+    return (<div > 
+        {corcs && <table>
+            <tr>
+                <th>קוד קורס</th>
+                <th>קוד מקצוע</th>
+                <th>שם קורס</th>
+                <th>תאריך התחלה</th>
+                <th>תאריך סיום</th>
+                <th>רמה</th>
+                <th>סוג העברת הקורס</th>          
+                <th>זמנים</th>
+                <th></th>
+            </tr>
+            {corcs.props?.map(c =>
+                <tr>
+                    <td>{c.codeCourse}</td>
+                    <td>{c.codeSubject}</td>
+                    <td>{c.nameOfCourse}</td>
+                    <td>{c.dateOfCourseStart}</td>
+                    <td>{c.dateOfCourseEnd}</td>
+                    <td>{c.numQuality}</td>
+                    <td>{c.sortCourse}</td>
+                    {isgive&&<td><ToggleButton
+                        onClick={() => setAddTimes(true)}
+                    >
+                        <Add></Add>זמנים
+                    </ToggleButton>
+                    </td>}
+                    <td><ToggleButton
+                        onClick={() => {
+                            debugger
+                            setShowTimes(true)
+                            setcod(c.codeCourse)
+                        }}
+                    >
+                        לחץ להצגה
+                    </ToggleButton>
+                    </td>
+                </tr>)}
+        </table>}
+
+        {tims&&(props?.map(p => 
+                    p.codeCourse == cod && (
+                    p.times.length>0 && 
+                    oneC && oneC.length==0 && oneC?.push(p.times)
+                    ? oneC?.map(s=><Times t={s}></Times>)
+                    : <ByotyfulAlert message="אין לוח זמנים לקורס המבוקש אנא כנס שוב לבדוק האם התעדכן😪"></ByotyfulAlert> )
+                    ))}
+        {/* {tims && (corcs.times && corcs.times.length > 0
+            ? <Times props={corcs.times}></Times>
+            : <ByotyfulAlert message="אין לוח זמנים לקורס המבוקש אנא כנס שוב לבדוק האם התעדכן😪"></ByotyfulAlert> )} */}
+        {addtims&&<NewTime props={corcs.props.codeCourse}></NewTime>}
+
+    </div>)
+}

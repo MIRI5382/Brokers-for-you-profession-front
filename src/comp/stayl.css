@@ -1,0 +1,49 @@
+#allSubject{
+   display: "flex" ;
+   flex-direction: row;
+   padding-top:20px ;
+   padding-left:1580px ;
+}
+#tatel{
+    text-align: center;   
+}
+#rosh{
+    height: 79px;
+    background-image: url("../img/reca.jpg");
+    color: #6383ba;
+    font-size: 35px;
+    text-align: center;
+}
+#allSubject{
+    display: "flex";
+    flex-direction: column;
+    /* flex-wrap: wrap; */
+    padding-top:20px ;
+    padding-left:10px ;
+      
+}
+#lablError{
+    color: red;
+  }
+  #customers {
+    font-family: "Trebuchet MS", Arial, Helvetica, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+    direction: rtl;
+  }
+  
+  #customers td, #customers th {
+    border: 1px solid #ddd;
+    padding: 8px;
+  }
+  
+  #customers tr:nth-child(even){background-color: #f2f2f2;}
+  
+  #customers tr:hover {background-color: #ddd;}
+  
+  #customers th {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    text-align: left;
+    color: rgb(18, 74, 133);
+  }

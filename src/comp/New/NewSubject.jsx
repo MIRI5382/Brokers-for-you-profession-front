@@ -18,7 +18,7 @@ export const NewSubject = ({ props }) => {
     if (props != null&&!UpDateSubject)    
       setUpDateSubject(true)             
   }
-  const selected = ["boy", "girl"];
+  const selected = ["נשים", "גברים","נשים/גברים"];
   const [fmcourse, setfmcourc] = useState(false)
   const [finish, setFinish] = useState()
   const [other, setother] = useState(false)
