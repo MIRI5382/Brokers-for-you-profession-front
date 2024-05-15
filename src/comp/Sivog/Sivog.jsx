@@ -22,9 +22,10 @@ export const Sivog = () => {
     const [wasSivog, setWasSivog] = useState(false);
 
     const GetAllSubjectsBySivog = () => {
-        const newSubjectsToShow = allSubjects
-            ?.filter(s => (s => selectMin == '' || s.min == selectMin)
-            &&( selectCtegury == '' || s.categury == selectCtegury)
+        debugger
+        const newSubjectsToShow = allSubjects?.filter(s => 
+            (selectCtegury == '' || s.categury == selectCtegury) 
+            &&(selectMin == '' || s.sortStudents == selectMin)
             && (selectCity == '' || s.city == selectCity)
             )
         setSubjectsToShow(newSubjectsToShow);

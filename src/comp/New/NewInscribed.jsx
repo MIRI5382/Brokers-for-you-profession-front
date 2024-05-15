@@ -8,27 +8,33 @@ export const NewInscribed = ({ data }) => {
   debugger
   const [UpDateInscribed, setUpDateInscribed] = useState(false);
   const [myerror, setMyError] = useState({ errorPun: " ", errorTz: " ", errorName: " ", errorAge: " ", errorMin: " " });
-  const [finish, setFinish] = useState(null);
-  const [continu, setcontinu] = useState(false);
+  const [nofinish, setFinish] = useState();
+  const [result, setresult] = useState(false);
   const errors = {};
-  // function nologin() {
-  //   debugger
-  //   if (myerror.errorTz == '' &&
-  //     myerror.errorName == '' &&
-  //     myerror.errorAge == '' &&
-  //     myerror.errorMin == '')
-  //     postIncrbed(inscribed);
-  //   else setFinish(true);
-  // }
   function nologin() {
     debugger
-    if (!(myerror.errorTz == '' &&
+    if (myerror.errorTz == '' &&
       myerror.errorName == '' &&
       myerror.errorAge == '' &&
-      myerror.errorMin == ''))
-        setFinish(true);
-    else setcontinu(true)
+      myerror.errorMin == '')
+      {
+        setFinish(false);
+      postIncrbed(inscribed);
+      if(result>0)
+         setresult(true)
+      }
+    else setFinish(true);
   }
+  //if heav test
+  // function nologin() {
+  //   debugger
+  //   if (!(myerror.errorTz == '' &&
+  //     myerror.errorName == '' &&
+  //     myerror.errorAge == '' &&
+  //     myerror.errorMin == ''))
+  //       setFinish(true);   
+  //   else setcontinu(true)
+  // }
   //----------tz---------------
   const valiTz = (values) => {
     if (!values.value) {
@@ -68,10 +74,11 @@ export const NewInscribed = ({ data }) => {
   }
   //----------min---------------
   const valiM = (values) => {
+    var z=data.sortStudents
     if (!values.value) {
       errors.min = 'Required';
-    } else if (values.value != data.sortStudents)
-      errors.min = 'הקורס ל{data.sortInscribed}בלבד';
+    } else if (values.value != data.sortStudents&&data.sortStudents!="נשים/גברים" )
+      errors.min = '  הקורס ל'+z+'  בלבד  .';
     else {
       errors.min = '';
       setInscribed({ ...inscribed, sortInscribed: values.value })
@@ -91,7 +98,7 @@ export const NewInscribed = ({ data }) => {
     setMyError({ ...myerror, errorPun: errors.pun })
 
   };
-  const selected = ["girl", "boy"]
+  const selected = ["בת", "בן"]
   const [select, setSelect] = useState("")
   const handleChange = (e) => {
     setSelect(e.target.value);
@@ -108,7 +115,7 @@ export const NewInscribed = ({ data }) => {
   })
   return (<>
     <div>
-      <form style={{ paddingRight: "23%" }}>
+      {!nofinish&&<form style={{ paddingRight: "23%" }}>
         <h1><PersonOutlined style={{ width: "10%", height: "15%" }}></PersonOutlined>טופס רישום למקצוע {data.subjectName}</h1>
         {UpDateInscribed && <label>{data.Inscribed.tz}</label>}
         <label style={{ color: "red" }}>{myerror.errorTz}</label>
@@ -186,9 +193,9 @@ export const NewInscribed = ({ data }) => {
           style={{ color: "blue" }}
           onClick={nologin}
         > אשר</ToggleButton>
-      </form>
-      {finish && <p style={{ color: "red" }}>יש לסיים למלא את הפרטים הניצרכים כנדרש</p>}
-    {continu&&<ShowTest props={data}></ShowTest>}
+      </form>}
+      {nofinish && <p style={{ color: "red" }}>יש לסיים למלא את הפרטים הניצרכים כנדרש</p>}
+    {/* {continu&&<ShowTest props={data}></ShowTest>} */}
     </div>
   </>)
 

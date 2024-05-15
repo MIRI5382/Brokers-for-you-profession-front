@@ -7,6 +7,9 @@ export const postIncrbed = async (inscribed) => {
     axios.post(`${inscrbed_URL}/Post`, inscribed)
         .then(res => {
             const myData = res.data
+            if(myData!=-1)
+              alert(" נרשמת בהצלחה ,בקוד "+myData)
+            else alert("(המלצה-נסה לשנות ת.ז) נסה שוב😥, יש בעיה בנתונים")
             return myData;
         })
 }

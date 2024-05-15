@@ -80,7 +80,6 @@ export const TablShowItem = ({ props }) => {
                         <th>טלפון איש קשר</th>
                         <th>שם איש קשר</th>
                         <th>שנות למוד</th>
-                        <th>מבחן</th>
                         <th>קורסים</th>
                         <th>אחראי</th>
                         {isgive&& 
@@ -91,7 +90,6 @@ export const TablShowItem = ({ props }) => {
                         <td>{data.contactManPhone}</td>
                         <td>{data.contactMan}</td>
                         <td>{data.lengthOf}</td>
-                        <td>{data.tests}</td>
                         <td><ToggleButton
                             onClick={() => { setShowCors(true) }}
                         >
@@ -117,12 +115,14 @@ export const TablShowItem = ({ props }) => {
                     </tr>
                     <br></br>
 
-                    {isgive&&<Delete
+                    {isgive&&
+                    <Delete
                         onClick={() => {                      
                             if (data != mydata) {                        
                                 DeletS(data);
                             }}}
-                    ></Delete>}
+                    ></Delete>
+                    }
 
                     {isgive&&<Update
                         onClick={() => setUpdeta(true)}

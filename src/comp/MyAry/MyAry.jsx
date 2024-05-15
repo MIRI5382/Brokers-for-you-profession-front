@@ -23,7 +23,7 @@ export const MyAry = () => {
     const valiTz = (values) => {
         if (!values.value) {
             errors.tz = 'Required';
-        } else if (!/^[0-9]\w{9}$/i.test(values.value)) {
+        } else if (!/^[0-9]\w{8}$/i.test(values.value)) {
             errors.tz = 'Tz isnt ok,fix';
         }
         else {

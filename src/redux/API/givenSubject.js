@@ -8,6 +8,9 @@ export const PustMenager = async (itemMenager) => {
     axios.post(`${menager_URL}/Post`, itemMenager)
         .then(res => {
             const myData = res.data
+            if(myData!=0)
+               alert(" נרשמת בהצלחה ,בקוד "+myData)
+            else alert("נסה שוב😥, יש בעיה בנתונים") 
             return myData;
         })
 }

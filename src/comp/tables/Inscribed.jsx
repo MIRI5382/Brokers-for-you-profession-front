@@ -10,7 +10,6 @@ export const Inscribed = ({props}) => {
                 <th>גיל</th>
                 <th>קוד מקצוע</th>
                 <th>טלפון</th>
-                <th>מצב מבחן</th>
             </tr>
             {props?.map(i=><tr>
                 <td>{i.tzInscribed}</td>
@@ -19,7 +18,6 @@ export const Inscribed = ({props}) => {
                 <td>{i.age}</td>
                 <td>{i.inscribedSubjectCode}</td>
                 <td>{i.phoneInscribed}</td>
-                <td>{i.tests}</td>
             </tr>)}
         </table>
         </div>

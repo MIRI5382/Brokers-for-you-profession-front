@@ -5,6 +5,8 @@ import { ByotyfulAlert } from "../ByotifulAlert";
 import { Menager } from "./Menager";
 import { Inscribed } from "./Inscribed";
 import { useSelector } from "react-redux";
+import { DeletS } from "../../utils/subjects";
+import { Delete } from "@mui/icons-material";
 
 export const TableSivog = ({ props }) => {
     const [showCors, setShowCors] = useState(false);
@@ -16,6 +18,7 @@ export const TableSivog = ({ props }) => {
     return (<>
         <table>
             <tr>
+                <th></th>
                 <th>קוד מקצוע</th>
                 <th>שם מקצוע</th>
                 <th>קטגוריה</th>
@@ -26,7 +29,6 @@ export const TableSivog = ({ props }) => {
                 <th>טלפון איש קשר</th>
                 <th>שם איש קשר</th>
                 <th>שנות למוד</th>
-                <th>מבחן</th>
                 {isGiveSubject&&<th>מספר הנרשמים</th>}
                 <th>מקסימום נרשמים</th>
                 <th>קורסים</th>
@@ -34,6 +36,9 @@ export const TableSivog = ({ props }) => {
                 {isGiveSubject&&<th>נרשמים</th>}
             </tr>
             {props?.map(p => p && <tr>
+                <td><Delete
+                // onClick={}
+                ></Delete></td>
                 <td>{p.codeSubject}</td>
                 <td>{p.subjectName}</td>
                 <td>{p.categury}</td>
@@ -44,10 +49,9 @@ export const TableSivog = ({ props }) => {
                 <td>{p.contactManPhone}</td>
                 <td>{p.contactMan}</td>
                 <td>{p.lengthOf}</td>
-                <td>{p.tests}</td>
-                {/* {isGiveSubject&& */}
+                {isGiveSubject&&
                 <td>{p.numInscribed}</td>
-                {/* } */}
+                }
                 <td>{p.maxNumInscribed}</td>
                 <td><ToggleButton
                     onClick={() => {                     
@@ -61,7 +65,7 @@ export const TableSivog = ({ props }) => {
                     לחץ להצגה
                 </ToggleButton>
                 </td>
-               {/* {isGiveSubject && */}
+               {isGiveSubject &&
                <td><ToggleButton
                   onClick={()=>{
                     debugger
@@ -74,7 +78,7 @@ export const TableSivog = ({ props }) => {
                     לחץ להצגה
                 </ToggleButton>
                 </td>
-                {/* } */}
+                }
                 <td><ToggleButton
                    onClick={()=>
                     { 

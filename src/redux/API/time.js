@@ -8,6 +8,9 @@ export const PustCours = async (time) => {
     axios.post(`${time_URL}/PostTimes`, time)
         .then(res => {
             const myData = res.data
+            if(myData!=0)
+            alert(" הזמנים נשמרו בהצלחה ,בקוד "+myData)
+          else alert("נסה שוב😥, יש בעיה בנתונים") 
             return myData;
         })
 }

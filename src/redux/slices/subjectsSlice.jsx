@@ -20,7 +20,11 @@ const initialState = {
 const subjectsSlice = createSlice({
     name: 'subjects',
     initialState,
-    reducers: {},
+    reducers: {
+        setIsGiveSubject: (state, action) => {
+            state.isGiveSubject = action.payload;
+        }
+    },
     extraReducers: (builder) =>
         builder
             .addCase(getAllSubject.fulfilled, (state, action) => {
@@ -40,6 +44,9 @@ const subjectsSlice = createSlice({
                 action.payload?.map(s => {s.sGivenCourse?.map(p =>aMenager?.push(p))});                                                           
                 state.allMenager = aMenager
             })
-})
+});
 
-export default subjectsSlice.reducer
+export const { setIsGiveSubject } = subjectsSlice.actions;
+
+
+export default subjectsSlice.reducer;

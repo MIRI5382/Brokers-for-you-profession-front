@@ -18,7 +18,7 @@ export const Menager = ({props}) => {
                 <td>{m.nameOfGivenCourses}</td>
                 <td>{m.phoneOfGivenCourses}</td>
                 <td>{m.codeSubject}</td> 
-                {isgive&<td>{m.tzGivenCourses}</td>}
+                {isgive&&<td>{m.tzGivenCourses}</td>}
             </tr>)}
         </table>
         :<ByotyfulAlert message={"😪אין פירטי אחראי"}></ByotyfulAlert>} 

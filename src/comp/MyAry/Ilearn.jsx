@@ -1,16 +1,20 @@
 import { Button, InputLabel, MenuItem, Select } from "@mui/material"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { TablShowItem } from "../tables/TablShowItem"
-import { useSelector } from "react-redux"
+import { useDispatch, useSelector } from "react-redux"
 import { Courss } from "../tables/Courss"
 import { Times } from "../tables/Times"
 import { Inscribed } from "../tables/Inscribed"
+import { setIsGiveSubject } from "../../redux/slices/subjectsSlice"
 
 export const Ilearn = ({ props }) => {
     
     const subjects = useSelector(store => store.subjects.subjects);
-    console.log("subjects "+subjects)
-    
+    const dispatch = useDispatch();
+   
+    useEffect(() => {
+        dispatch(setIsGiveSubject(false));
+    }, []);
     const myS = []
     const myC = []
     const myT = []

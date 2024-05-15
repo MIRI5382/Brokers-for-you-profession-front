@@ -37,12 +37,7 @@ export const  Courss = ({ props }) => {
                     <td>{c.dateOfCourseEnd}</td>
                     <td>{c.numQuality}</td>
                     <td>{c.sortCourse}</td>
-                    {isgive&&<td><ToggleButton
-                        onClick={() => setAddTimes(true)}
-                    >
-                        <Add></Add>זמנים
-                    </ToggleButton>
-                    </td>}
+                    
                     <td><ToggleButton
                         onClick={() => {
                             debugger
@@ -52,7 +47,12 @@ export const  Courss = ({ props }) => {
                     >
                         לחץ להצגה
                     </ToggleButton>
-                    </td>
+                    </td>{isgive&&<td><ToggleButton
+                        onClick={() => setAddTimes(true)}
+                    >
+                        <Add></Add>זמנים
+                    </ToggleButton>
+                    </td>}
                 </tr>)}
         </table>}
 

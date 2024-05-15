@@ -6,6 +6,7 @@ import { MenuItem } from "@mui/material"
 import { ToggleButton } from "@mui/material"
 import { Link } from "react-router-dom"
 import { PustCours } from "../../redux/API/courss"
+import { NewMenager } from "./NewMenager"
 export const NewCourse = (data) => {
   debugger
   const [UpDateCours, setUpDateCours] = useState(false);
@@ -58,6 +59,7 @@ export const NewCourse = (data) => {
   const [agen, setAgen] = useState(false)
   const [result, setresult] = useState()
   const [ok, setOk] = useState(false)
+  const [mnager, setMnager] = useState(false)
   const [selectSort, setSelectSort] = useState("")
   const [selectedAge, setSelectedAge] = useState("")
   const handleChangeL = (e) => {
@@ -90,12 +92,12 @@ export const NewCourse = (data) => {
     "sortCourse": "digital",
     "times": []
   })
-  
+
   return (<>
     <div style={{ border: "2%", borderRadius: "4%", borderColor: "black" }}>
-      {!time && <h1>טופס קורס</h1>}
-      {!time && <LibraryBooks style={{ width: "8%", height: "12%" }}></LibraryBooks>}
-      {!time && (!agen || agen) && <form component="form" >
+      {!time && !mnager && <h1>טופס קורס</h1>}
+      {!time && !mnager && <LibraryBooks style={{ width: "8%", height: "12%" }}></LibraryBooks>}
+      {!time && !mnager && (!agen || agen) && <form component="form" >
         {/* {cod&&<label>קורס למקצוע בקוד{data.data}</label>} */}
         {data.data && <label>קורס למקצוע בקוד{data.data}</label>}
         <br></br>
@@ -167,6 +169,13 @@ export const NewCourse = (data) => {
         <ToggleButton
           style={{ color: "blue" }}
           onClick={() => {
+            login()
+            setMnager(true)
+          }
+          }>הוסף פרטי מנהל</ToggleButton>
+        <ToggleButton
+          style={{ color: "blue" }}
+          onClick={() => {
             setTime(true);
             login()
           }}> <Add></Add> זמנים</ToggleButton>
@@ -182,10 +191,12 @@ export const NewCourse = (data) => {
             setOk(true);
             login()
           }}>אשר</ToggleButton>
-      </form>}
-      {!canContinu &&
-        <p style={{ color: "red" }}>יש לסיים למלא את הפרטים הניצרכים כנדרש</p>}
-        {result&&result>0&&<p>הקורס התוסף בהצלחה במקום{result}</p>}
+
+        {!canContinu &&
+          <p style={{ color: "red" }}>יש לסיים למלא את הפרטים הניצרכים כנדרש</p>}
+      </form>}        
+      {mnager && <NewMenager />}
+
     </div>
   </>)
 }

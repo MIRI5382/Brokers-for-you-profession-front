@@ -2,11 +2,13 @@ import { Person } from "@mui/icons-material";
 import { ToggleButton, TextField } from "@mui/material"
 import { useState } from "react";
 import { PustMenager } from "../../redux/API/givenSubject";
+import { NewCourse } from "./NewCourse";
 //import { useForm } from "react-hook-form";
 export const NewMenager=({data})=>{
     debugger
     const [UpDateMenager,setUpDateMenager]=useState(false);
     const [myerror,setMyerror]=useState({errorTz:" ",errorPun:" "});
+    const [fmcourse, setfmcourc] = useState(false)
     const [finishP,setFinishP]=useState(false);
     const [finishT,setFinishT]=useState(false);
     const [result,setresult]=useState();
@@ -48,7 +50,7 @@ const [menager,setMenager]=useState({
   }
     return(<div>
      
-       { <form> 
+       {!fmcourse&& <form> 
           <h1>טופס מנהל למקצוע {data}<Person></Person></h1>
           <label style={{color:"red"}}>{myerror.errorTz}</label>
           <br></br>
@@ -80,13 +82,21 @@ const [menager,setMenager]=useState({
           >{/* {UpDateCours&&data.Menager.pun} */}</TextField> 
           <br></br><br></br>   
 
-            </form>}
+           
+            <ToggleButton
+            style={{ color: "blue" }}
+            onClick={() => {
+                pust()
+              setfmcourc(true)
+            }
+            }>הוסף קורס</ToggleButton>
             {<ToggleButton
              style={{color:"blue"}}
              type="submit"    
              onClick={pust}                                
-             >סיים</ToggleButton>}
-        {result&&result==1&&<p>המנהל התוסף בהצלחה</p>}
-        {result&&result==0&&<p>המנהל לא הצליח להתוסף ,נסה שנית</p>}
+             >סיים</ToggleButton>} 
+             </form>}
+        {fmcourse && <NewCourse />}
+
         </div>)
     }
