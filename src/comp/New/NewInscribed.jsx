@@ -98,7 +98,7 @@ export const NewInscribed = ({ data }) => {
     setMyError({ ...myerror, errorPun: errors.pun })
 
   };
-  const selected = ["בת", "בן"]
+  const selected = ["נשים", "גברים"]
   const [select, setSelect] = useState("")
   const handleChange = (e) => {
     setSelect(e.target.value);

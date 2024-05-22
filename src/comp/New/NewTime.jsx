@@ -2,6 +2,7 @@ import { useState } from "react"
 import { NewMenager } from "./NewMenager"
 import { DateRange } from "@mui/icons-material"
 import { ToggleButton, TextField, Select, MenuItem, InputLabel } from "@mui/material"
+import { PustCours } from "../../redux/API/courss"
 
 
 
@@ -73,8 +74,8 @@ export const NewTime = (props) => {
       <ToggleButton
         style={{ color: "blue" }}
         type="submit"
-        onChange={() => {
-        }}>Login</ToggleButton>
+        onChange={() => PustCours(time)
+        }>Login</ToggleButton>
 
     </form>}
 

@@ -13,3 +13,16 @@ export const postIncrbed = async (inscribed) => {
             return myData;
         })
 }
+export const deletAllInscribed = async (iteminscribed) => {
+    debugger
+    console.log(iteminscribed)
+    try {
+        const myData = await axios.delete(`${inscrbed_URL}/delete`, { data: iteminscribed})
+        if (myData.data)
+            alert(" השינוים נשמרו בהצלחה ")
+        else alert("נסה שוב😥, יש בעיה בנתונים")
+        return myData.data
+    } catch (e) {
+        alert("נסה שוב😥, יש בעיה בגישה")
+    }
+}

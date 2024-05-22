@@ -6,8 +6,10 @@ import stayl from "../comp/stayl.css"
 import { X } from "@mui/icons-material";
 import { useDispatch, useSelector } from "react-redux";
 import { getAllSubject } from "../redux/API/subjects";
+import { useNavigate } from "react-router-dom";
+import { setIsGiveSubject } from "../redux/slices/subjectsSlice";
 
-export const ShowAll = () => {
+export const ShowAll = ({props}) => {
     const [dataNames, setDataNames] = useState()
     const mydata = [
         {
@@ -26,16 +28,22 @@ export const ShowAll = () => {
             "categury": "ראית חשבון",
         }
     ]
+    useEffect(() => {
+        dispatch(setIsGiveSubject(false));
+    }, []);
     const [movToTable, setmovToTable] = useState({})
     const subjects = useSelector(store => store.subjects.subjects);
     console.log("subjects"+{subjects})
     const dispatch = useDispatch();
-    
+    const nevigrt=useNavigate();
     useEffect(() => {
         if (!subjects)
             dispatch(getAllSubject());       
     })
     const mov = []
+    function tablShowItem(p){
+        nevigrt("/TablShowItem",{state:p})
+    }
     return (<div style={{ direction: "rtl" }}>
         {subjects && subjects.length > 0 &&
              <div style={{display: "flex",flexWrap: "wrap"}}>
@@ -54,6 +62,6 @@ export const ShowAll = () => {
 
         }
         {movToTable && movToTable.x && mov?.push(movToTable.x)}
-        {mov?.map(p => <TablShowItem props={p}></TablShowItem>)}
+        {mov?.map(p => tablShowItem(p))}
     </div>)
 }

@@ -6,12 +6,14 @@ import { Courss } from "../tables/Courss"
 import { Times } from "../tables/Times"
 import { Inscribed } from "../tables/Inscribed"
 import { setIsGiveSubject } from "../../redux/slices/subjectsSlice"
+import { UpFile } from "./UpFile"
+import { useNavigate } from "react-router-dom"
 
 export const Ilearn = ({ props }) => {
     
     const subjects = useSelector(store => store.subjects.subjects);
     const dispatch = useDispatch();
-   
+   const navigate=useNavigate();
     useEffect(() => {
         dispatch(setIsGiveSubject(false));
     }, []);
@@ -43,14 +45,19 @@ export const Ilearn = ({ props }) => {
     const [mach, setmach] = useState(false)
 
     const ihear = ["מקצוע", "קורסים", "זמנים", "פרטים אישים", "התאמות ואבחונים"]
+    function UpDateSubject(a){
+        debugger
+        navigate('/TablShowItem',{ state: a});
+    }
+
     function setshow() {
         if (ishos == "מקצוע") 
         {
-            setsub(true)
-            setcours(false)
-            settim(false)
-            seti(false)
-            setmach(false)
+            myS.map(a=>
+                { 
+                    UpDateSubject(a) 
+                }
+               )     
         }          
         if (ishos == "קורסים")
         {
@@ -107,11 +114,10 @@ export const Ilearn = ({ props }) => {
                 setshow()
               debugger}}
         >החל צפיה</Button>
-        {sub && myS.map(m=><TablShowItem props={m}></TablShowItem>)}
         {cuors && myC.map(c=><Courss props={c}></Courss>)}
         {tim && myT.map(m=>m.map(z=><Times t={z}></Times>))}
         {i &&<Inscribed props={myI}></Inscribed>}
-        {/* {mach&&להלות קובץ} */}
+        {mach&&<UpFile></UpFile>}
 
 
       

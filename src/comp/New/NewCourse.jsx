@@ -1,30 +1,26 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { NewTime } from "./NewTime"
 import { Button, InputLabel, Select, TextField } from "@mui/material"
 import { Add, CheckBox, LibraryBooks } from "@mui/icons-material"
 import { MenuItem } from "@mui/material"
 import { ToggleButton } from "@mui/material"
-import { Link } from "react-router-dom"
-import { PustCours } from "../../redux/API/courss"
+import { Link, useLocation } from "react-router-dom"
+import { PustCours, putCors } from "../../redux/API/courss"
 import { NewMenager } from "./NewMenager"
-export const NewCourse = (data) => {
-  debugger
-  const [UpDateCours, setUpDateCours] = useState(false);
-  const [cod, setCod] = useState(false);
-  // const cod=0
-  const [myerror, setMyError] = useState({ errorName: " ", errorStart: " ", errorEnd: " ", errorSor: " " });
+import { useDispatch } from "react-redux"
+import { setIsGiveSubject } from "../../redux/slices/subjectsSlice"
+export const NewCourse = () => {
+  const location = useLocation();
+  const data = location.state;
 
-  // if (data != null) {
-  //   setCod(true)
-  //       // cod=data.data
-  //   // setUpDateCours(true)
-  // }
+  const [myerror, setMyError] = useState({ errorName: " ", errorStart: " ", errorEnd: " ", errorSor: " " });
   const valiN = (values) => {
     if (!values.value)
       setMyError({ ...myerror, errorName: 'Required' })
     else {
       setMyError({ ...myerror, errorName: '' })
       setCours({ ...cours, nameOfCourse: values.value });
+      noError()
     }
   }
   const valiS = (values) => {
@@ -33,6 +29,7 @@ export const NewCourse = (data) => {
     else {
       setMyError({ ...myerror, errorStart: '' })
       setCours({ ...cours, dateOfCourseStart: values.value });
+      noError()
     }
   }
   const valiE = (values) => {
@@ -41,14 +38,7 @@ export const NewCourse = (data) => {
     else {
       setMyError({ ...myerror, errorEnd: '' })
       setCours({ ...cours, dateOfCourseEnd: values.value });
-    }
-  }
-  const valiSort = (values) => {
-    if (!values.value)
-      setMyError({ ...myerror, errorSor: 'Required' })
-    else {
-      setMyError({ ...myerror, errorSor: '' })
-      setCours({ ...cours, sortCourse: values.value });
+      noError()
     }
   }
 
@@ -63,34 +53,55 @@ export const NewCourse = (data) => {
   const [selectSort, setSelectSort] = useState("")
   const [selectedAge, setSelectedAge] = useState("")
   const handleChangeL = (e) => {
-    setSelectSort(e.target.value)
-    valiSort(e.target)
+    setSelectSort(e)
+    if (!e)
+      setMyError({ ...myerror, errorSor: 'Required' })
+    else {
+      setMyError({ ...myerror, errorSor: '' })
+      setCours({ ...cours, sortCourse: e });
+      noError()
+    }
   }
   const handleChange = (e) => {
     setSelectedAge(e.target.value)
     setCours({ ...cours, numQuality: e.target.value });
+    noError()
   }
-  async function login() {
-    debugger
-    console.log("i in login")
+  let e=0
+  function noError() {
+    if(data&&e==0) 
+       setMyError({ errorName: "", errorStart: "", errorEnd: "", errorSor: "" })
     if (myerror.errorEnd == '' &&
       myerror.errorName == '' &&
       myerror.errorSor == '' &&
       myerror.errorStart == '') {
       setCanContinu(true);
-      setresult(await PustCours(cours))
+      e++
+      return true
     }
-
+    e++
+    return false
+  }
+  async function login() {
+    debugger
+    console.log("i in login")
+    if (noError()) {
+      debugger
+      if (data) await putCors(cours)
+      else setresult(await PustCours(cours))
+    }
+    else setCanContinu(true);
   }
   const [cours, setCours] = useState({
-    "codeCourse": 0,
-    "codeSubject": data.data,
-    "nameOfCourse": "null",
-    "dateOfCourseStart": "2024-04-01T10:52:38.173Z",
-    "dateOfCourseEnd": "2024-04-01T10:52:38.173Z",
-    "numQuality": 0,
-    "sortCourse": "digital",
-    "times": []
+
+    codeCourse: data != null ? data.codeCourse : 0,
+    codeSubject: data != null ? data.codeSubject : data,
+    nameOfCourse: data != null ? data.nameOfCourse : "string",
+    dateOfCourseStart: data != null ? data.dateOfCourseStart : "2024-04-01T10:52:38.173Z",
+    dateOfCourseEnd: data ? data.dateOfCourseEnd : "2024-04-01T10:52:38.173Z",
+    numQuality: data ? data.numQuality : 0,
+    sortCourse: data ? data.sortCourse : "digital",
+    times: data ? data.times : []
   })
 
   return (<>
@@ -98,8 +109,7 @@ export const NewCourse = (data) => {
       {!time && !mnager && <h1>טופס קורס</h1>}
       {!time && !mnager && <LibraryBooks style={{ width: "8%", height: "12%" }}></LibraryBooks>}
       {!time && !mnager && (!agen || agen) && <form component="form" >
-        {/* {cod&&<label>קורס למקצוע בקוד{data.data}</label>} */}
-        {data.data && <label>קורס למקצוע בקוד{data.data}</label>}
+        {data && <label>קורס למקצוע בקוד{data.codeCourse}</label>}
         <br></br>
         <br></br>
         <label style={{ color: "red" }}>{myerror.errorName}</label>
@@ -108,7 +118,8 @@ export const NewCourse = (data) => {
           label="שם קורס"
           onChange={(e) => valiN(e.target)}
           error={myerror.errorName}
-        > {UpDateCours && data.courc.name}</TextField>
+          value={cours.nameOfCourse}
+        ></TextField>
         <br></br>
         <br></br>
         <label style={{ color: "red" }}>{myerror.errorStart}</label>
@@ -117,8 +128,8 @@ export const NewCourse = (data) => {
           label="תאריך התחלה קרוב"
           onChange={(e) => valiS(e.target)}
           error={myerror.errorStart}
-        >{UpDateCours && data.courc.startdata}</TextField>
-
+          value={cours.dateOfCourseStart}
+        ></TextField>
         <br></br>
         <br></br>
         <label style={{ color: "red" }}>{myerror.errorEnd}</label>
@@ -127,22 +138,23 @@ export const NewCourse = (data) => {
           label="תאריך סיום קרוב"
           onChange={(e) => valiE(e.target)}
           error={myerror.errorEnd}
-        >{UpDateCours && data.courc.enddata} </TextField>
+          value={cours.dateOfCourseEnd}
+        ></TextField>
         <br></br>
         <br></br>
         <InputLabel id="demo-simple-select-label">רמה</InputLabel>
         <Select
           labelId="demo-simple-select-label"
           id="demo-simple-select"
-          value={selectedAge}
+          value={selectedAge || cours.numQuality}
           label="Lavel"
           style={{ width: "30%" }}
-          onChange={handleChange}>
+          onChange={handleChange}
+        >
           {
             selectedS && selectedS.length > 0
             && selectedS?.map(p => <MenuItem value={p}>{p}</MenuItem>)
           }
-          {UpDateCours && data.courc.lavel}
         </Select>
 
         <br></br>
@@ -152,24 +164,22 @@ export const NewCourse = (data) => {
         <Select
           labelId="demo-simple-select-label"
           id="demo-simple-select"
-          value={selectSort}
+          value={selectSort || cours.sortCourse}
           label="Sort"
           style={{ width: "30%" }}
-          // onChange={(e) => valiSort(e.target)}
-          // error={myerror.errorSor}
-          onChange={handleChangeL}
+          error={myerror.errorSor}
+          onChange={(e) => handleChangeL(e.target.value)}
         >
           {selectedL && selectedL.length > 0 &&
             selectedL.map(p => <MenuItem value={p}>{p}</MenuItem>)
           }
-          {UpDateCours && data.courc.sort}
         </Select>
         <br></br>
         <br></br>
         <ToggleButton
           style={{ color: "blue" }}
           onClick={() => {
-            login()
+            noError()
             setMnager(true)
           }
           }>הוסף פרטי מנהל</ToggleButton>
@@ -177,13 +187,13 @@ export const NewCourse = (data) => {
           style={{ color: "blue" }}
           onClick={() => {
             setTime(true);
-            login()
+            noError()
           }}> <Add></Add> זמנים</ToggleButton>
         <ToggleButton
           style={{ color: "blue" }}
           onClick={() => {
             setAgen(true);
-            login()
+            noError()
           }}> <Add></Add> קורס</ToggleButton>
         <ToggleButton
           style={{ color: "blue" }}
@@ -194,7 +204,7 @@ export const NewCourse = (data) => {
 
         {!canContinu &&
           <p style={{ color: "red" }}>יש לסיים למלא את הפרטים הניצרכים כנדרש</p>}
-      </form>}        
+      </form>}
       {mnager && <NewMenager />}
 
     </div>

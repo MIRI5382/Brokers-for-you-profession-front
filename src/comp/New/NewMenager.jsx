@@ -3,6 +3,7 @@ import { ToggleButton, TextField } from "@mui/material"
 import { useState } from "react";
 import { PustMenager } from "../../redux/API/givenSubject";
 import { NewCourse } from "./NewCourse";
+import { useNavigate } from "react-router-dom";
 //import { useForm } from "react-hook-form";
 export const NewMenager=({data})=>{
     debugger
@@ -13,6 +14,7 @@ export const NewMenager=({data})=>{
     const [finishT,setFinishT]=useState(false);
     const [result,setresult]=useState();
     const errors={};
+    const nevaget=useNavigate();
     const valiTz = (values) => {   
         if (!values.value) {
             errors.tz = 'Required';       
@@ -46,7 +48,10 @@ const [menager,setMenager]=useState({
     debugger
     if(myerror.errorPun==''&&
        myerror.errorTz=='')
-      setresult(await PustMenager(menager))      
+      setresult(await PustMenager(menager))  
+    if(result)    
+       nevaget('/NewCourse')
+       
   }
     return(<div>
      

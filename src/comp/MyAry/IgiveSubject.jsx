@@ -8,6 +8,7 @@ import { Inscribed } from "../tables/Inscribed";
 import { Menager } from "../tables/Menager";
 import { ShowTest } from "../Tast/ShowTest";
 import { setIsGiveSubject } from "../../redux/slices/subjectsSlice";
+import { useNavigate } from "react-router-dom";
 
 export const IgiveSubject=({props})=>{
     const [ishos, setshosg] = useState()
@@ -18,7 +19,7 @@ export const IgiveSubject=({props})=>{
     const [inscribed, setinscribed] = useState(false)
     const subjects = useSelector(store => store.subjects.subjects);
     const dispatch = useDispatch();
-
+    const navigat =useNavigate();
     useEffect(() => {
         dispatch(setIsGiveSubject(true));
     }, []);
@@ -43,30 +44,17 @@ export const IgiveSubject=({props})=>{
       }
  }
    
-    // const ihear =[
-    //     { num:1,
-    //     name:"מקצוע"},
-    //     { num:2,
-    //      name:"קורסים"},
-    //     { num:3,
-    //       name:"זמנים"},
-    //     { num:4,
-    //      name:"פרטים אישים"},
-    //     { num:5,
-    //      name:"נרשמים"}
-    // ]
+    
     const ihear = ["מקצוע", "קורסים", "זמנים", "פרטים אישים","נרשמים"]
     function setshow() {
         debugger
         if (ishos == "מקצוע")
-        {
-            setS(true);
-            setcours(false);
-            settim(false);
-            seti(false);
-            setinscribed(false);
-        }           
-        if (ishos == "קורסים")
+          myS.map(a=>
+            { 
+                UpDateSubject(a) 
+            }
+           )      
+        else if (ishos == "קורסים")
         {
             setcours(true);
             setS(false);
@@ -74,7 +62,7 @@ export const IgiveSubject=({props})=>{
             seti(false);
             setinscribed(false);
         }          
-        if (ishos == "זמנים")
+        else if (ishos == "זמנים")
         {
             settim(true);
             setS(false);
@@ -82,7 +70,7 @@ export const IgiveSubject=({props})=>{
             seti(false);
             setinscribed(false);
         }      
-        if (ishos == "פרטים אישים")
+        else if (ishos == "פרטים אישים")
         {
             seti(true);
             setS(false);
@@ -90,7 +78,7 @@ export const IgiveSubject=({props})=>{
             settim(false);
             setinscribed(false);
         }      
-        if (ishos == "נרשמים")
+        else if (ishos == "נרשמים")
         {
             setinscribed(true);
             setS(false);
@@ -100,6 +88,12 @@ export const IgiveSubject=({props})=>{
         }
             
     }
+    function UpDateSubject(a){
+        debugger
+       navigat('/TablShowItem',{ state: a});
+    }
+
+
    return(<>
         {props&&<p>שלום ל {props.nameOfGivenCourses}</p>}
 
@@ -118,11 +112,12 @@ export const IgiveSubject=({props})=>{
             }
         </Select>
         <Button
-            onClick={()=>setshow()}
+            onClick={()=>
+                setshow()}
         >החל צפיה</Button>
 
 
-{s&&myS.map(a=><TablShowItem props={a}></TablShowItem>)}
+{/* {s&&myS.map(a=><TablShowItem props={a}></TablShowItem>)} */}
 {cours&& myC?.map(c=><Courss props={c}></Courss>)}
 {time && myT?.map(m=>m.map(z=><Times t={z}></Times>))}
 {i &&<Menager props={myI}></Menager>}

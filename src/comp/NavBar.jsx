@@ -2,11 +2,14 @@
 import { Button } from "@mui/base"
 import { Home, Merge, Person2Outlined, Public, Search, Subject, ViewQuilt } from "@mui/icons-material"
 import axios from "axios"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import stayl from "../comp/stayl.css"
+import { useDispatch } from "react-redux"
+import { setIsGiveSubject } from "../redux/slices/subjectsSlice"
+import { TextField } from "@mui/material"
 export const NavBar = () => {
-
+    
 
     return (<>
         <div id="rosh">
@@ -20,7 +23,6 @@ export const NavBar = () => {
             <li><Link id="b" to={"NewSubject"}><Subject></Subject>הזנת מקצוע חדש</Link></li>
             <li><Link id="b" to={"MyAry"} ><Person2Outlined></Person2Outlined>אזור אישי</Link></li>
         </ul>
-
 
     </>)
 }

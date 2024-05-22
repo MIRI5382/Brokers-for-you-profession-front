@@ -18,7 +18,7 @@ export const TableSivog = ({ props }) => {
     return (<>
         <table>
             <tr>
-                <th></th>
+                
                 <th>קוד מקצוע</th>
                 <th>שם מקצוע</th>
                 <th>קטגוריה</th>
@@ -36,9 +36,6 @@ export const TableSivog = ({ props }) => {
                 {isGiveSubject&&<th>נרשמים</th>}
             </tr>
             {props?.map(p => p && <tr>
-                <td><Delete
-                // onClick={}
-                ></Delete></td>
                 <td>{p.codeSubject}</td>
                 <td>{p.subjectName}</td>
                 <td>{p.categury}</td>
@@ -65,7 +62,7 @@ export const TableSivog = ({ props }) => {
                     לחץ להצגה
                 </ToggleButton>
                 </td>
-               {isGiveSubject &&
+              
                <td><ToggleButton
                   onClick={()=>{
                     debugger
@@ -78,8 +75,8 @@ export const TableSivog = ({ props }) => {
                     לחץ להצגה
                 </ToggleButton>
                 </td>
-                }
-                <td><ToggleButton
+                  
+                 {isGiveSubject &&<td><ToggleButton
                    onClick={()=>
                     { 
                         setcod(p.codeSubject)
@@ -91,7 +88,7 @@ export const TableSivog = ({ props }) => {
                 >
                     לחץ להצגה
                 </ToggleButton>
-                </td>
+                </td>}
             </tr>)}
         </table>
         {showCors&&(props?.map(p => 

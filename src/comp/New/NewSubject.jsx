@@ -7,58 +7,84 @@ import { stayl } from "../../comp/stayl.css"
 import axios from "axios"
 import { PustSubject } from "../../utils/subjects"
 import { useSelector } from "react-redux"
+import { PotSubject, PutSubject } from "../../redux/API/subjects"
+import { useLocation, useNavigate } from "react-router-dom"
 
-export const NewSubject = ({ props }) => {
+export const NewSubject = () => {
   debugger
+  const location = useLocation();
+  const props = location.state;
+console.log("props   :  "+props)
+console.log("location   :  "+location)
+
   const allCategury = useSelector(s => s.subjects.sivogs.categries)
   const [UpDateSubject, setUpDateSubject] = useState(false);
   ifUpdate();
- 
-  function ifUpdate() {
-    if (props != null&&!UpDateSubject)    
-      setUpDateSubject(true)             
-  }
-  const selected = ["נשים", "גברים","נשים/גברים"];
+
+
+  const selected = ["נשים", "גברים", "נשים/גברים"];
   const [fmcourse, setfmcourc] = useState(false)
   const [finish, setFinish] = useState(false)
   const [other, setother] = useState(false)
   const [mnager, setMnager] = useState(false)
   const [select, setSelect] = useState("")
-  const [myerror, setMyError] = useState({ errorCategory: "", errorName: "", errorCity: "", errorLoungth: "", errorPun: "", errorMin: "" })
-  // if(!UpDateSubject)
-      // setMyError({ errorCategory: " ", errorName: " ", errorCity: " ", errorLoungth: " ", errorPun: " ", errorMin: " " })
+  const [myerror, setMyError] = useState({ errorCategory: " ", errorName: " ", errorCity: " ", errorLoungth: " ", errorPun: " ", errorMin: " " })
   const [ok, setOk] = useState()
   const [result, setresult] = useState();
-  
+  let c = 0
   function okfunc() {
     debugger
+    c++
+    if (UpDateSubject && c == 1) {
+      setMyError({ ...myerror, errorCategory: "", errorName: "", errorCity: "", errorLoungth: "", errorPun: "", errorMin: "" })
+    }
     if (myerror.errorName == '' &&
       myerror.errorCity == '' &&
       myerror.errorLoungth == '' &&
       myerror.errorPun == '' &&
-      myerror.errorMin == '') 
-      {
-        setOk(true);
-        return true;
-      }
+      myerror.errorMin == '') {
+      setOk(true);
+      return true;
+    }
   }
-
-  async function nologin() { 
-    if(okfunc())
-    {
-      setresult(await PustSubject(itemSubject))
-      if (result > 0)
-      {
-        setFinish(true);
+  function ifUpdate() {
+    if (props != null && !UpDateSubject)
+      setUpDateSubject(true)
+  }
+  function nu(){debugger
+    if (result) {
+          setFinish(true);
+          setMnager(true)
+        }
+  }
+  function n(){
+    
+    if (result > 0) {
+          setFinish(true);
+          setMnager(true)
+  }
+}
+  async function nologin() {
+    debugger
+    if (okfunc()) {
+      debugger
+      if (UpDateSubject){
+        debugger
+        setresult(await PutSubject(itemSubject))
+        nu()    
+      }
+        
+      else {
+        setresult(await PustSubject(itemSubject))
+        n()
       }    
     }
     else setFinish(false);
   }
   const handleChangeCaterogy = (e) => {
     debugger
-    if(e.target.value=="אחר")
-    { 
-       setother(true)    
+    if (e.target.value == "אחר") {
+      setother(true)
     }
     setSelect(e.target.value)
     setMyError({ ...myerror, errorCategory: '' })
@@ -75,7 +101,7 @@ export const NewSubject = ({ props }) => {
       setMyError({ ...myerror, errorCity: "Required" })
     else {
       setMyError({ ...myerror, errorCity: '' })
-      setItemSubject({ ...itemSubject, city: values.target.value });   
+      setItemSubject({ ...itemSubject, city: values.target.value });
     }
     okfunc()
   }
@@ -86,7 +112,7 @@ export const NewSubject = ({ props }) => {
       setMyError({ ...myerror, errorLoungth: "isnt ok,fix" })
     else {
       setMyError({ ...myerror, errorLoungth: '' })
-      setItemSubject({ ...itemSubject, lengthOf: values.target.value });  
+      setItemSubject({ ...itemSubject, lengthOf: values.target.value });
     }
     okfunc()
   }
@@ -96,7 +122,7 @@ export const NewSubject = ({ props }) => {
     else {
       setMyError({ ...myerror, errorName: '' })
       setItemSubject({ ...itemSubject, subjectName: val });
-    } 
+    }
     okfunc()
   }
   const valiPunMen = (values) => {
@@ -107,8 +133,8 @@ export const NewSubject = ({ props }) => {
       setItemSubject({ ...itemSubject, contactManPhone: values.target.value });
     }
     else {
-      setMyError({ ...myerror, errorPun: '' }); 
-    } 
+      setMyError({ ...myerror, errorPun: '' });
+    }
     okfunc()
   };
   const vluePric = (e) => {
@@ -127,31 +153,31 @@ export const NewSubject = ({ props }) => {
   }
   const [itemSubject, setItemSubject] = useState(
     {
-
-      "codeSubject": 0,
-      "subjectName": null,
-      "sortStudents": null,
-      "price": 0,
-      "place": null,
-      "city": null,
-      "tests": null,
-      "lengthOf": 0,
-      "contactMan": null,
-      "contactManPhone": null,
-      "maxNumInscribed": 0,
-      "numInscribed": null,
-      "categury": "null",
-      "sCourses": [],
-      "sInscribed": [],
-      "sGivenCourse": []
-    })
-
+      codeSubject: props ? props.codeSubject : 0,     
+      subjectName :props ? props.subjectName: null,
+      sortStudents:props ? props.sortStudents:null,
+      price:props ? props.price: 0,
+      place:props ? props.place: null,
+      city:props ? props.city: null,
+      tests:props ? props.tests: null,
+      lengthOf:props ? props.lengthOf: 0,
+      contactMan:props ? props.contactMan: null,
+      contactManPhone:props ? props.contactManPhone: null,
+      maxNumInscribed:props ? props.maxNumInscribed: 0,
+      numInscribed:props ? props.numInscribed: null,
+      categury:props ? props.categury: "null",
+      sCourses:props ? props.sCourses: [],
+      sInscribed:props ? props.sInscribed: [],
+      sGivenCourse:props ? props.sGivenCourse: []
+    }
+  )
+  const nevaget=useNavigate();
 
   return (<div style={{ paddingLeft: "650px" }}>
 
     <div id="newSubject">
       {!fmcourse &&
-      !finish&&!ok&&<form id="newSubject">
+        !finish && !ok && <form id="newSubject">
           <h1>טופס מקצוע<SubjectOutlined style={{ width: "10%", height: "15%" }}></SubjectOutlined></h1>
           {UpDateSubject && <label>קוד {props.codeSubject}</label>}
           <br></br>
@@ -159,12 +185,12 @@ export const NewSubject = ({ props }) => {
           <TextField
             type="text"
             label="שם מקצוע"
-            onChange={(e) =>{
+            onChange={(e) => {
               debugger
               valiN(e.target.value)
-            } }
+            }}
             error={myerror?.errorName}
-            value={itemSubject.subjectName||UpDateSubject&& props.subjectName }
+            value={ itemSubject.subjectName}
           ></TextField>
           <br></br>
           <br></br>
@@ -173,7 +199,7 @@ export const NewSubject = ({ props }) => {
           <Select
             labelId="demo-simple-select-label"
             id="demo-simple-select"
-            value={select||(UpDateSubject && props.sortStudents)}
+            value={select|| (UpDateSubject && props.sortStudents) }
             label="sortStudent"
             style={{ width: "18%" }}
             onChange={handleChange}>
@@ -188,15 +214,15 @@ export const NewSubject = ({ props }) => {
             type="number"
             label="מחיר "
             onChange={(e) => vluePric(e)}
-            value={itemSubject.price||UpDateSubject&& props.price}
+            value={itemSubject.price}
           ></TextField>
           <br></br>
           <br></br>
           <TextField
             type="text"
             label="מקום פעילות"
-            value={itemSubject.place||UpDateSubject&& props.place}
-            onChange={(e) => vluePlice(e)}     
+            value={itemSubject.place}
+            onChange={(e) => vluePlice(e)}
           ></TextField>
           <br></br>
           <br></br>
@@ -206,7 +232,7 @@ export const NewSubject = ({ props }) => {
             label="עיר "
             onChange={(e) => valiC(e)}
             error={myerror?.errorCity}
-            value={itemSubject.city||UpDateSubject&& props.city}
+            value={itemSubject.city}
           ></TextField>
 
           <br></br>
@@ -217,21 +243,21 @@ export const NewSubject = ({ props }) => {
             value={itemSubject.tests||UpDateSubject ? props.tests:""}
           ></TextField> */}
           <InputLabel id="demo-simple-select-label">קטגוריה*</InputLabel>
-          {!other?<Select
+          {!other ? <Select
             labelId="demo-simple-select-label"
             id="demo-simple-select"
-            value={select||(UpDateSubject &&( props.categury=="null"?"":props.categury))}
+            value={select || (UpDateSubject && (props.categury == "null" ? "" : props.categury))}
             label="kategory"
             style={{ width: "18%" }}
             onChange={handleChangeCaterogy}>
             {
               allCategury
-              && allCategury.map(p =>         
+              && allCategury.map(p =>
                 <MenuItem value={p}>{p}</MenuItem>
               )
             }
             <MenuItem value={"אחר"}>אחר</MenuItem>
-          </Select>:<TextField
+          </Select> : <TextField
             onChange={handleChangeCaterogy}>
           </TextField>}
 
@@ -243,9 +269,9 @@ export const NewSubject = ({ props }) => {
             label="אורך שנות הלימוד"
             onChange={(e) => valiL(e)}
             error={myerror?.errorLoungth}
-            value={itemSubject.lengthOf||UpDateSubject&& props.lengthOf}
-           > 
-            {UpDateSubject && props.lengthOf}  
+            value={itemSubject.lengthOf}//UpDateSubject && props.lengthOf || 
+          >
+            {UpDateSubject && props.lengthOf}
           </TextField>
 
           <br></br>
@@ -253,7 +279,7 @@ export const NewSubject = ({ props }) => {
           <TextField
             type="text"
             label="שם איש קשר"
-            value={itemSubject.contactMan||UpDateSubject && props.contactMan}
+            value={itemSubject.contactMan}//UpDateSubject && props.contactMan || 
             onChange={(e) => valinamemen(e)}
           ></TextField>
 
@@ -265,7 +291,7 @@ export const NewSubject = ({ props }) => {
             label="טלפון איש קשר"
             onChange={(e) => valiPunMen(e)}
             error={myerror?.errorPun}
-            value={itemSubject.contactManPhone||UpDateSubject&&props.contactManPhone}
+            value={itemSubject.contactManPhone}//UpDateSubject && props.contactManPhone || 
           ></TextField>
 
           <br></br>
@@ -273,7 +299,7 @@ export const NewSubject = ({ props }) => {
           <TextField
             type="text"
             label="מספר משתתפים מקסימלי"
-            value={itemSubject.maxNumInscribed||UpDateSubject && props.maxNumInscribed}
+            value={itemSubject.maxNumInscribed}//UpDateSubject && props.maxNumInscribed || 
             onChange={(e) => valinumin(e)}
           ></TextField>
 
@@ -285,6 +311,8 @@ export const NewSubject = ({ props }) => {
             onClick={() => {
               nologin()
               setfmcourc(true)
+              debugger
+              nevaget('/NewCourse',{state:result})
             }
             }>הוסף קורס</ToggleButton>
           <ToggleButton
@@ -300,12 +328,12 @@ export const NewSubject = ({ props }) => {
           >דלג לשמירה</ToggleButton>
 
         </form>}
-      {!finish &&!ok&& <p style={{ color: "red" }}>יש לסיים למלא את הפרטים הניצרכים כנדרש</p>}
+      {!finish && !ok && <p style={{ color: "red" }}>יש לסיים למלא את הפרטים הניצרכים כנדרש</p>}
       {fmcourse && finish && <NewCourse data={result} />}
-      {!(result > 0)&&finish  && <p>הוכנסו נתונים שגוים😢</p>}
+      {!(result > 0) && finish && <p>הוכנסו נתונים שגוים😢</p>}
 
-      {mnager &&ok&& <NewMenager />}
-      {fmcourse &&ok&& <NewCourse />}
+      {mnager && ok && <NewMenager />}
+      {fmcourse && ok && <NewCourse />}
 
     </div>
 

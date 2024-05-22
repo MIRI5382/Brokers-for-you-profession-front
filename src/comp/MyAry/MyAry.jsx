@@ -43,7 +43,7 @@ export const MyAry = () => {
                 }
            }}       
          else if(selectSort=="מנהל מקצוע"){
-            for(let i=0;i<allMenager.length;i++){
+            for(let i=0;i<allMenager?.length;i++){
                 if(allMenager[i].tzGivenCourses==tz){
                    setName(allMenager[i])
                    srtisGiveSubject(true)

@@ -11,8 +11,12 @@ import { NewCourse } from "../New/NewCourse";
 import { Inscribed } from "./Inscribed";
 import { NewMenager } from "../New/NewMenager";
 import { useSelector } from "react-redux";
-export const TablShowItem = ({ props }) => {
+import { useLocation, useNavigate } from "react-router-dom";
+export const TablShowItem = () => {
     debugger
+    const location = useLocation();
+    const props = location.state;
+    const navigate=useNavigate();
     const isgive = useSelector(s => s.subjects.isGiveSubject)
     const [connect, setConnect] = useState(false);
     const [delet, setDelet] = useState(false);
@@ -37,7 +41,7 @@ export const TablShowItem = ({ props }) => {
     }]
     const oneC = []
     return (<>
-        {!updat && !connect &&!addCours&& !addMenager&&(!data ? data = mydata :
+        {!updat && !connect && !addCours && !addMenager && (!data ? data = mydata :
             <Box
                 sx={{
                     position: "absolute",
@@ -82,9 +86,9 @@ export const TablShowItem = ({ props }) => {
                         <th>שנות למוד</th>
                         <th>קורסים</th>
                         <th>אחראי</th>
-                        {isgive&& 
-                        <th>נרשמים</th>
-                        } 
+                        {isgive &&
+                            <th>נרשמים</th>
+                        }
                     </tr>
                     <tr>
                         <td>{data.contactManPhone}</td>
@@ -97,64 +101,69 @@ export const TablShowItem = ({ props }) => {
                         </ToggleButton>
                         </td>
                         <td><ToggleButton
-                            onClick={() =>{
+                            onClick={() => {
                                 debugger
-                                 setShowMenaer(true)}}
+                                setShowMenaer(true)
+                            }}
                         >
                             לחץ להצגה
                         </ToggleButton>
                         </td>
-                        {isgive&&
-                        <td><ToggleButton
-                            onClick={() => { setInscribed(true) }}
-                        >
-                            לחץ להצגה
-                        </ToggleButton>
-                        </td>}
-                          
+                        {isgive &&
+                            <td><ToggleButton
+                                onClick={() => { setInscribed(true) }}
+                            >
+                                לחץ להצגה
+                            </ToggleButton>
+                            </td>}
+
                     </tr>
                     <br></br>
 
-                    {isgive&&
-                    <Delete
-                        onClick={() => {                      
-                            if (data != mydata) {                        
-                                DeletS(data);
-                            }}}
-                    ></Delete>
+                    {isgive &&
+                        <Delete
+                            onClick={() => {
+                                if (data != mydata) {
+                                    DeletS(data);
+                                }
+                            }}
+                        ></Delete>
                     }
 
-                    {isgive&&<Update
-                        onClick={() => setUpdeta(true)}
+                    {isgive && <Update
+                        onClick={() => {
+                            setUpdeta(true)              
+                            navigate('/NewSubject', { state: props})                            
+                        }
+                        }
                     ></Update>}
-
-                    <ConnectWithoutContact
+                    {!isgive && <ConnectWithoutContact
                         onClick={() => setConnect(true)}
-                    ></ConnectWithoutContact>
-                 {isgive&&<label
-                  onClick={()=>setAddCours(true)}
-                 ><Add></Add>קורס</label>}
-                {isgive&&
-                <label
-                  onClick={()=>setAddMenager(true)}
-                 ><Add></Add>מנהל</label>}
+                    ></ConnectWithoutContact>}
+                    {isgive && <label
+                        onClick={() => setAddCours(true)}
+                    ><Add></Add>קורס</label>}
+                    {/* {isgive &&
+                        <label
+                            onClick={() => setAddMenager(true)}
+                        ><Add></Add>מנהל</label>} */}
                 </table>
             </Box >
         )}
         {/* {delet && data != mydata && <DeletS props={data}></DeletS>} */}
-        
+
         {updat && <NewSubject props={data}></NewSubject>}
 
-        {addCours&&<NewCourse data={data.codeSubject}></NewCourse>}
+        {addCours && <NewCourse data={data.codeSubject}></NewCourse>}
         {connect && <NewInscribed data={data}></NewInscribed>}
         {addMenager && <NewMenager data={data.codeSubject}></NewMenager>}
 
         {showCors && data.sCourses && data.sCourses.length > 0 && oneC.push(data.sCourses)}
-        {showCors &&(oneC.length >0? oneC?.map(c => <Courss props={c}></Courss>)
-         : <ByotyfulAlert message={"אין קורסים 😪"}></ByotyfulAlert>)} 
+        {showCors && (oneC.length > 0 ? oneC?.map(c => <Courss props={c}></Courss>)
+            : <ByotyfulAlert message={"אין קורסים 😪"}></ByotyfulAlert>)}
 
-        {showMenaer && data.sGivenCourse && (data.sGivenCourse[0]?.codeSubject > 0 ?<Menager props={data.sGivenCourse}></Menager>
-            :<ByotyfulAlert message="😪אין פירטי אחראי"></ByotyfulAlert>)}
+        {showMenaer && data.sGivenCourse && (data.sGivenCourse[0]?.codeSubject > 0 ? <Menager props={data.sGivenCourse}></Menager>
+            : <ByotyfulAlert message="😪אין פירטי אחראי"></ByotyfulAlert>)}
 
         {inscribed && (data.sInscribed && data.sInscribed.length > 0 ? <Inscribed props={data.sInscribed}></Inscribed>
             : <ByotyfulAlert message={"אין פירטי נרשמים😪"}></ByotyfulAlert>)}

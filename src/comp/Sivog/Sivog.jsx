@@ -7,6 +7,7 @@ import { getAllSubject } from "../../redux/API/subjects";
 import { TablShowItem } from "../tables/TablShowItem";
 import "./Sivog.css"
 import { TableSivog } from "../tables/TableSivog";
+import { setIsGiveSubject } from "../../redux/slices/subjectsSlice";
 
 
 export const Sivog = () => {
@@ -23,6 +24,7 @@ export const Sivog = () => {
 
     const GetAllSubjectsBySivog = () => {
         debugger
+       
         const newSubjectsToShow = allSubjects?.filter(s => 
             (selectCtegury == '' || s.categury == selectCtegury) 
             &&(selectMin == '' || s.sortStudents == selectMin)

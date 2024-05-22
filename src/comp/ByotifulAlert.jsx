@@ -43,3 +43,34 @@ export const ByotyfulAlert = (props) => {
             </div></Box>}
     </>)
 }
+
+export const BeforDelete=()=>{
+    return(<>
+    <Box
+    sx={{
+        position: "absolute",
+        top: "50%",
+        left: "50%",
+        transform: "translate(-50%, -50%)",
+        width: "30%",
+        margin: "auto",
+        bgcolor: "#ffffff",
+        outline: "none",
+        borderRadius: 3,
+        minHeight: 150,
+        p: 3,
+        textAlign: "center",
+        color: "blue",
+        boxShadow: `5px 5px 10px #67787f, -5px -5px 10px #637c66`,
+    }}
+    >
+       ⁉ בטוח שברצונך למחוק
+        <Button
+        // onClick={}
+        >בטוח💯÷</Button>
+        <Button>ממש לא</Button>
+
+
+    </Box>
+    </>)
+}
