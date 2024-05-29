@@ -4,16 +4,15 @@ import { getAllSubject } from "../../redux/API/subjects";
 import { useDispatch, useSelector } from "react-redux";
 import { IgiveSubject } from "./IgiveSubject";
 import { Ilearn } from "./Ilearn";
+import { useNavigate } from "react-router-dom";
+import { WhoYouG, WhoYouL, whoYouG, whoYouL } from "./WhoI";
 
 export const MyAry = () => {
-    const allInscribed = useSelector(store => store.subjects.allInscribed);
     const allMenager = useSelector(store => store.subjects.allMenager);
-    const [isGiveSubject,srtisGiveSubject] =useState(useSelector(store => store.isGiveSubject));
-    // const isGiveSubject = true;
+    const allInscribed = useSelector(store => store.subjects.allInscribed);
+    const [isGiveSubject,srtisGiveSubject]=useState(useSelector(store => store.isGiveSubject));
+    const navigator=useNavigate();
     const sort=["מנהל מקצוע","לומד"]
-    console.log(allInscribed)
-    console.log(allMenager)
-    const dispatch = useDispatch();
     const [selectSort, setSelectSort] = useState()
     const [click, setclick] = useState(false)
     const [name, setName] = useState(null)
@@ -31,11 +30,20 @@ export const MyAry = () => {
             settz(values.value)
         }setMyError({ ...myerror, errorTz: errors.tz })
     };
+    // function whoYou(tz){
+    //     setclick(true)
+    //     if(selectSort=="לומד")
+    //        setName(laern())
+    //     else if(selectSort=="מנהל מקצוע")
+    //       setName(<WhoYouG props={tz}></WhoYouG>)
+
+    // }
+
     function whoYou(tz){
         setclick(true)
         debugger
          if(selectSort=="לומד"){
-           for(let i=0;i<allInscribed.length;i++){
+           for(let i=0;i<allInscribed?.length;i++){
               if(allInscribed[i].tzInscribed==tz){
                  setName(allInscribed[i])
                  srtisGiveSubject(false)
@@ -53,11 +61,8 @@ export const MyAry = () => {
          }
 
     }
-    useEffect(() => {
-        if (!allInscribed)
-            dispatch(getAllSubject());       
-    })
-    return (<>
+   
+    return (<div style={{paddingLeft:"23%",paddingTop:"13%"}}>
    {!name&& <div>
         <label style={{ color: "red" }}>{myerror.errorTz}</label>
         <TextField
@@ -88,8 +93,8 @@ export const MyAry = () => {
         >המשך</ToggleButton>}</div>}
         
         {!name&&click&&<p style={{color:"red"}}>לא נמצאו פרטים אודות ת.ז זו</p>}
-        {isGiveSubject&&<IgiveSubject props={name}></IgiveSubject>}
-        {!isGiveSubject&&name&&<Ilearn props={name}></Ilearn>}
+        {isGiveSubject&&navigator("/IgiveSubject",{state:name})}
+        {!isGiveSubject&&name&&navigator("/Ilearn",{state:name})}
        
-    </>)
+    </div>)
 }

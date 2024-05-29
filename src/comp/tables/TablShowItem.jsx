@@ -1,5 +1,5 @@
 import { Add, ConnectWithoutContact, Delete, Update } from "@mui/icons-material"
-import { Alert, Box, Table, TableCell, ToggleButton } from "@mui/material"
+import { Alert, Box, Button, Select, Table, TableCell, ToggleButton } from "@mui/material"
 import { useEffect, useState } from "react"
 import { Courss } from "./Courss";
 import { Menager } from "./Menager";
@@ -16,7 +16,7 @@ export const TablShowItem = () => {
     debugger
     const location = useLocation();
     const props = location.state;
-    const navigate=useNavigate();
+    const navigate = useNavigate();
     const isgive = useSelector(s => s.subjects.isGiveSubject)
     const [connect, setConnect] = useState(false);
     const [delet, setDelet] = useState(false);
@@ -26,7 +26,14 @@ export const TablShowItem = () => {
     const [showCors, setShowCors] = useState(false);
     const [showMenaer, setShowMenaer] = useState(false);
     const [inscribed, setInscribed] = useState(false);
-    const data = ({ ...props })
+    const subjects = useSelector(store => store.subjects.subjects);
+    let data = null
+    for (var i = 0; i < subjects?.length; i++) {
+        if (subjects[i].codeSubject == props) {
+            data = subjects[i];
+        }
+    }
+
     const mydata = [{
         codeSubject: -1,
         subjectName: "גננות",
@@ -40,8 +47,18 @@ export const TablShowItem = () => {
         contactManPhone: "0599874565"
     }]
     const oneC = []
+    function back() {
+        navigate('/ShowAll');
+    }
+    function movToCourss(c) {
+        debugger
+        navigate('/ShowCours', { state: c });
+    }
+    function movToConnect(){
+        navigate("/NewInscribed",{state:data})
+    }
     return (<>
-        {!updat && !connect && !addCours && !addMenager && (!data ? data = mydata :
+        {!updat &&!connect && !addCours && !addMenager && (!data ? data = mydata :
             <Box
                 sx={{
                     position: "absolute",
@@ -60,14 +77,16 @@ export const TablShowItem = () => {
                     boxShadow: `5px 5px 10px #67787f, -5px -5px 10px #637c66`,
                 }}
             >
-                {/* <p onClick={setClos(true)}>X</p> */}
+                <Button
+                    onClick={back}
+                >חזור</Button>
                 <table id="customers">
                     <tr>
                         <th>קוד מקצוע</th>
                         <th>שם מקצוע</th>
                         <th>קטגוריה</th>
                         <th>מין תלמידים</th>
-                        <th>מחיר</th>
+                        <th>מקסימום תלמידים</th>
                         <th>עיר</th>
                         <th>מקום</th>
                     </tr>
@@ -76,11 +95,12 @@ export const TablShowItem = () => {
                         <td>{data.subjectName}</td>
                         <td>{data.categury}</td>
                         <td>{data.sortStudents}</td>
-                        <td>{data.price}</td>
+                        <td>{data.maxNumInscribed}</td>
                         <td>{data.city}</td>
                         <td>{data.place}</td>
                     </tr>
                     <tr>
+                        <th>מחיר</th>
                         <th>טלפון איש קשר</th>
                         <th>שם איש קשר</th>
                         <th>שנות למוד</th>
@@ -91,6 +111,7 @@ export const TablShowItem = () => {
                         }
                     </tr>
                     <tr>
+                        <td>{data.price}</td>
                         <td>{data.contactManPhone}</td>
                         <td>{data.contactMan}</td>
                         <td>{data.lengthOf}</td>
@@ -100,14 +121,26 @@ export const TablShowItem = () => {
                             לחץ להצגה
                         </ToggleButton>
                         </td>
-                        <td><ToggleButton
-                            onClick={() => {
-                                debugger
-                                setShowMenaer(true)
-                            }}
-                        >
-                            לחץ להצגה
-                        </ToggleButton>
+                        <td>
+                            <Select>
+                                {data?.sGivenCourse && (data.sGivenCourse[0]?.tzGivenCourses > 0 ?
+                                    <table>
+                                        <tr>
+                                            <th>שם</th>
+                                            <th>טלפון</th>
+                                            {/* <th>קוד מקצוע</th> */}
+                                            {isgive && <th>ת.ז</th>}
+                                        </tr>
+                                        {data?.sGivenCourse?.map(m =>
+                                            <tr>
+                                                <td>{m.nameOfGivenCourses}</td>
+                                                <td>{m.phoneOfGivenCourses}</td>
+                                                {/* <td>{m.codeSubject}</td> */}
+                                                {isgive && <td>{m.tzGivenCourses}</td>}
+                                            </tr>)}
+                                    </table>
+                                    : <ByotyfulAlert message={"😪אין פירטי אחראי"}></ByotyfulAlert>)}
+                            </Select>
                         </td>
                         {isgive &&
                             <td><ToggleButton
@@ -132,25 +165,21 @@ export const TablShowItem = () => {
 
                     {isgive && <Update
                         onClick={() => {
-                            setUpdeta(true)              
-                            navigate('/NewSubject', { state: props})                            
+                            setUpdeta(true)
+                            navigate('/NewSubject', { state: props })
                         }
                         }
                     ></Update>}
                     {!isgive && <ConnectWithoutContact
-                        onClick={() => setConnect(true)}
+                        onClick={movToConnect}
                     ></ConnectWithoutContact>}
                     {isgive && <label
                         onClick={() => setAddCours(true)}
                     ><Add></Add>קורס</label>}
-                    {/* {isgive &&
-                        <label
-                            onClick={() => setAddMenager(true)}
-                        ><Add></Add>מנהל</label>} */}
                 </table>
+
             </Box >
         )}
-        {/* {delet && data != mydata && <DeletS props={data}></DeletS>} */}
 
         {updat && <NewSubject props={data}></NewSubject>}
 
@@ -159,13 +188,14 @@ export const TablShowItem = () => {
         {addMenager && <NewMenager data={data.codeSubject}></NewMenager>}
 
         {showCors && data.sCourses && data.sCourses.length > 0 && oneC.push(data.sCourses)}
-        {showCors && (oneC.length > 0 ? oneC?.map(c => <Courss props={c}></Courss>)
-            : <ByotyfulAlert message={"אין קורסים 😪"}></ByotyfulAlert>)}
+        {showCors && (oneC.length > 0 
+                     ? oneC?.map(c => movToCourss(c[0].codeSubject))
+                     : <ByotyfulAlert message={"אין קורסים 😪"}></ByotyfulAlert>)}
 
         {showMenaer && data.sGivenCourse && (data.sGivenCourse[0]?.codeSubject > 0 ? <Menager props={data.sGivenCourse}></Menager>
             : <ByotyfulAlert message="😪אין פירטי אחראי"></ByotyfulAlert>)}
 
-        {inscribed && (data.sInscribed && data.sInscribed.length > 0 ? <Inscribed props={data.sInscribed}></Inscribed>
+        {inscribed && (data.sInscribed && data.sInscribed.length > 0 ? navigate("/ShowInscribed",{state:data.sInscribed})
             : <ByotyfulAlert message={"אין פירטי נרשמים😪"}></ByotyfulAlert>)}
 
     </>)

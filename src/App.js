@@ -1,5 +1,6 @@
 import { BrowserRouter } from "react-router-dom";
 import "./App.css"
+import stayl from "../src/comp/stayl.css"
 import { NavBar } from "./comp/NavBar";
 import { MyRouting } from "./comp/MyRouting";
 import { Head } from "./comp/Head/Head";
@@ -16,14 +17,13 @@ function App() {
   })
 
   return (
-    <>
+    <div id="app">
       <BrowserRouter>
         <NavBar></NavBar>
-        {/* <Head></Head> */}
         <MyRouting></MyRouting>
 
       </BrowserRouter>
-    </>
+    </div>
   );
 }
 

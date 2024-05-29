@@ -3,7 +3,7 @@ import { BASE_URL } from "../utils/baseURL";
 
 const subjects_URL = `${BASE_URL}/SubjectControler`
 
-export const PustSubject = async (itemSubject) => {
+export const PotSubject = async (itemSubject) => {
     debugger
     console.log(itemSubject)
     axios.post(`${subjects_URL}/PostSubject`, itemSubject)
@@ -11,7 +11,7 @@ export const PustSubject = async (itemSubject) => {
             const myData = res.data
             console.log(myData)
             if(myData!=0)
-               alert("המקצוע נשמר בהצלחה ,במקום "+myData)
+               alert("המקצוע נשמר בהצלחה ,במקום "+myData+"זכור את המספר המיקום הוא ניצרך להשלמת מתפסים באים!!!!")
             else alert("נסה שוב😥, יש בעיה בנתונים") 
             return myData;
         })

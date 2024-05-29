@@ -8,6 +8,7 @@ import { TablShowItem } from "../tables/TablShowItem";
 import "./Sivog.css"
 import { TableSivog } from "../tables/TableSivog";
 import { setIsGiveSubject } from "../../redux/slices/subjectsSlice";
+import { useNavigate } from "react-router-dom";
 
 
 export const Sivog = () => {
@@ -21,15 +22,33 @@ export const Sivog = () => {
     const [selectMin, setSelectMin] = useState('')
     const [selectCity, setSelectCity] = useState('');
     const [wasSivog, setWasSivog] = useState(false);
-
+    const nevigat = useNavigate();
     const GetAllSubjectsBySivog = () => {
         debugger
-       
-        const newSubjectsToShow = allSubjects?.filter(s => 
-            (selectCtegury == '' || s.categury == selectCtegury) 
-            &&(selectMin == '' || s.sortStudents == selectMin)
+        const newSubjectsToShow = allSubjects?.filter(s =>
+            (selectCtegury == '' || s.categury == selectCtegury)
+            && (selectMin == '' || s.sortStudents == selectMin)
             && (selectCity == '' || s.city == selectCity)
-            )
+        )
+        setSubjectsToShow(newSubjectsToShow);
+        setWasSivog(true)
+    }
+    function otherRezult() {
+        debugger
+        let newSubjectsToShow = null
+        if (selectCtegury != '') {
+            newSubjectsToShow = allSubjects?.filter(s =>
+                (selectCtegury == '' || s.categury == selectCtegury)
+                && (selectMin == '' || s.sortStudents == selectMin))      
+        }
+        else if(selectCity != ''||newSubjectsToShow?.length==0){
+            newSubjectsToShow = newSubjectsToShow?.filter(s =>
+                (selectMin == '' || s.sortStudents == selectMin)
+                && (selectCity == '' || s.city == selectCity))
+        }
+        if(newSubjectsToShow?.length==0){
+            newSubjectsToShow=allSubjects
+        }
         setSubjectsToShow(newSubjectsToShow);
         setWasSivog(true)
     }
@@ -78,7 +97,7 @@ export const Sivog = () => {
                         value={selectMin}
                         label="מין"
                         style={{ width: "30%" }}
-                        onChange={(e) => {setSelectMin(e.target.value) }}
+                        onChange={(e) => { setSelectMin(e.target.value) }}
                     >
                         {
                             sivogs && sivogs.min.map(p => <MenuItem value={p}>{p}</MenuItem>)
@@ -110,8 +129,8 @@ export const Sivog = () => {
             <div>
                 {
                     wasSivog && subjectsToShow && (subjectsToShow.length > 0 ?
-                        <TableSivog props={subjectsToShow}></TableSivog>                       
-                        :<Box
+                        nevigat("/TableSivog",{state:subjectsToShow})
+                        : <Box
                             sx={{
                                 position: "absolute",
                                 top: "50%",
@@ -133,8 +152,13 @@ export const Sivog = () => {
                             <div>
                                 <h4>לא נמצא מקצוע הכולל את כל הסינונים המבוקשים ,😪</h4>
                                 <h7>ניתן לחפש ע"י פרמטרים שונים </h7>
-                                <h7>או להמתין שתתעדכן  המערכת במקצוע מבוקש</h7></div></Box>)
-                }
+                                <h7>או להמתין שתתעדכן  המערכת במקצוע מבוקש</h7>
+                                <p></p>
+                                <Button
+                                    onClick={otherRezult}
+                                    sx={{ backgroundColor: "blanchedalmond" }}
+                                >לתוצאות קרובות </Button>
+                            </div></Box>)}
             </div>
         </div>
     )

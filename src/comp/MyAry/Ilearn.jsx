@@ -1,17 +1,19 @@
-import { Button, InputLabel, MenuItem, Select } from "@mui/material"
+import { Button, FormControl, InputLabel, MenuItem, Select } from "@mui/material"
 import { useEffect, useState } from "react"
-import { TablShowItem } from "../tables/TablShowItem"
 import { useDispatch, useSelector } from "react-redux"
-import { Courss } from "../tables/Courss"
-import { Times } from "../tables/Times"
 import { Inscribed } from "../tables/Inscribed"
 import { setIsGiveSubject } from "../../redux/slices/subjectsSlice"
 import { UpFile } from "./UpFile"
-import { useNavigate } from "react-router-dom"
+import { useLocation, useNavigate } from "react-router-dom"
 
-export const Ilearn = ({ props }) => {
-    
+export const Ilearn = () => {
+    const location = useLocation();
+    const props = location.state;
+    const [ishos, setshos] = useState()
+    const [i, seti] = useState(false)
+    const [mach, setmach] = useState(false)
     const subjects = useSelector(store => store.subjects.subjects);
+
     const dispatch = useDispatch();
    const navigate=useNavigate();
     useEffect(() => {
@@ -24,32 +26,30 @@ export const Ilearn = ({ props }) => {
     myI.push(props);
     fullmyS()
     function fullmyS() {
-    let noccy=[]
+    for (let i = 0; i < subjects?.length; i++) {  
         debugger
-        subjects?.map(s => {s.sInscribed?.map(p =>
-                noccy?.push(p))})
-
-    for (let i = 0; i < subjects.length; i++) {  
       subjects[i]?.sInscribed?.map(s=>s.tzInscribed == props.tzInscribed
         &&myS.push(subjects[i])
-        &&myC.push(subjects[i].sCourses)           
-        &&myT.push(subjects[i].sCourses.map(c=>c.length!=0&&c.times))
+        &&myC.push(subjects[i]?.sCourses)           
+        &&myT.push(subjects[i]?.sCourses?.map(c=>c.length!=0&&c.times))
         )
       }
  }
-    const [ishos, setshos] = useState()
-    const [sub, setsub] = useState(false)
-    const [cuors, setcours] = useState(false)
-    const [tim, settim] = useState(false)
-    const [i, seti] = useState(false)
-    const [mach, setmach] = useState(false)
+   
 
     const ihear = ["מקצוע", "קורסים", "זמנים", "פרטים אישים", "התאמות ואבחונים"]
     function UpDateSubject(a){
         debugger
-        navigate('/TablShowItem',{ state: a});
+       navigate('/TablShowItem',{ state: a.codeSubject});
     }
-
+    function movToCours(c){
+        debugger
+        navigate('/ShowCours',{ state: c[0].codeSubject})
+    }
+    function movToTime(t){
+        debugger
+        navigate('/ShowTime',{ state: t[0].codeCours})
+    }
     function setshow() {
         if (ishos == "מקצוע") 
         {
@@ -60,42 +60,24 @@ export const Ilearn = ({ props }) => {
                )     
         }          
         if (ishos == "קורסים")
-        {
-            setsub(false)
-            setcours(true)
-            settim(false)
-            seti(false)
-            setmach(false)
-        }          
+            myC.map(c=> movToCours(c))          
         if (ishos == "זמנים")
-        {
-            setsub(false)
-            setcours(false)
-            settim(true)
-            seti(false)
-            setmach(false)
-        }          
+            myT.map(t=>movToTime(t))                 
         if (ishos == "פרטים אישים")
         {
-            setsub(false)
-            setcours(false)
-            settim(false)
             seti(true)
             setmach(false)
         }          
         if (ishos == "התאמות ואבחונים")
         {
-            setsub(false)
-            setcours(false)
-            settim(false)
             seti(false)
             setmach(true)
         }          
     }
-    return (<>
+    return (<div style={{direction:"rtl",paddingRight:"23%",paddingTop:"3%"}}>
         {props && <p>שלום ל{props.inscribedName}</p>}
 
-        <InputLabel id="demo-simple-select-label">צפה ב </InputLabel>
+        <InputLabel id="demo-simple-select-label">צפה ב</InputLabel>
         <Select
             labelId="demo-simple-select-label"
             id="demo-simple-select"
@@ -114,12 +96,10 @@ export const Ilearn = ({ props }) => {
                 setshow()
               debugger}}
         >החל צפיה</Button>
-        {cuors && myC.map(c=><Courss props={c}></Courss>)}
-        {tim && myT.map(m=>m.map(z=><Times t={z}></Times>))}
         {i &&<Inscribed props={myI}></Inscribed>}
         {mach&&<UpFile></UpFile>}
 
 
       
-    </>)
+    </div>)
 }

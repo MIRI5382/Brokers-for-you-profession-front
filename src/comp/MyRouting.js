@@ -14,6 +14,13 @@ import { useDispatch } from "react-redux"
 import { useEffect } from "react"
 import { setIsGiveSubject } from "../redux/slices/subjectsSlice"
 import { TablShowItem } from "./tables/TablShowItem"
+import { Courss } from "./tables/Courss"
+import { Inscribed } from "./tables/Inscribed"
+import { Menager } from "./tables/Menager"
+import { Times } from "./tables/Times"
+import { NewInscribed } from "./New/NewInscribed"
+import { Ilearn } from "./MyAry/Ilearn"
+import { IgiveSubject } from "./MyAry/IgiveSubject"
 
 
 export const MyRouting = () => {
@@ -22,19 +29,30 @@ export const MyRouting = () => {
         <Routes> 
             <Route path="NewCourse" element={<NewCourse></NewCourse>}></Route>
             <Route path="TablShowItem" element={<TablShowItem></TablShowItem>}></Route>
+            <Route path="ShowCours" element={<Courss></Courss>}></Route>
+            <Route path="NewInscribed" element={<NewInscribed></NewInscribed>}></Route>
+            <Route path="Ilearn" element={<Ilearn></Ilearn>}></Route>
+            <Route path="IgiveSubject" element={<IgiveSubject></IgiveSubject>}></Route>
+            
             <Route path="" element={<Head></Head>} ></Route>
             <Route path="SearchBySivog" element={<Sivog></Sivog>}></Route>
             <Route path="ShowAll" element={<ShowAll></ShowAll>}></Route>
-            <Route path="SearchByName" element={<SearchSubjectByName></SearchSubjectByName>} ></Route>
+            {/* <Route path="SearchByName" element={<SearchSubjectByName></SearchSubjectByName>} ></Route> */}
             <Route path="MyAry" element={<MyAry></MyAry>}></Route>
-            <Route path="NewSubject" element={<NewSubject></NewSubject>}>
+            <Route path="NewSubject" element={<NewSubject></NewSubject>}></Route>
+           
+            <Route path="ShowInscribed" element={<Inscribed></Inscribed>}></Route>
+            <Route path="ShowMenager" element={<Menager></Menager>}></Route>
+            <Route path="TableSivog" element={<TableSivog></TableSivog>}></Route>
+            <Route path="ShowTime" element={<Times></Times>}></Route>
+            <Route path="NewMenager" element={<NewMenager></NewMenager>}></Route>
                
                 {/* <Route path="NewMenager"element={<NewMenager/>}></Route>
             <Route path="NewCourse"element={<NewCourse/>}>
                 <Route path="Time"element={<NewTime/>}></Route>
                
             </Route> */}
-            </Route>
+            
         </Routes>
 
 

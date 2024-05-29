@@ -3,6 +3,7 @@ import { NewMenager } from "./NewMenager"
 import { DateRange } from "@mui/icons-material"
 import { ToggleButton, TextField, Select, MenuItem, InputLabel } from "@mui/material"
 import { PustCours } from "../../redux/API/courss"
+import { PustTime } from "../../redux/API/time"
 
 
 
@@ -37,14 +38,22 @@ export const NewTime = (props) => {
   }
   const [time, setTime] = useState({
     "codeTime": 0,
-    "codeCourse": props.props,
+    "codeCourse":2,//props.props,
     "hourOfCourse": 0,
     "daysOfCourse": "string"
   })
   return (<div>
     {<form>
-      <h1>טופס זמנים<DateRange style={{ width: "10%", height: "15%" }}></DateRange></h1>
-
+      <h id="h1">טופס זמנים<DateRange style={{ width: "10%", height: "15%" }}></DateRange></h>
+ <br></br>
+ <br></br>
+        <TextField          
+            type="text"
+            label="קוד קורס"
+            onChange={(e) => setTime({...time,codeCourse:e.target.value})}
+          ></TextField>  
+      <br></br>
+      <br></br>
       <label style={{ color: "red" }}>{myerror.errorHour}</label> <TextField
         type="number"
         label="שעה"
@@ -69,12 +78,13 @@ export const NewTime = (props) => {
         }
         {/* {UpDateCours&&data.courc.tins.day} */}
       </Select>
+
       <br></br>
       <br></br>
       <ToggleButton
         style={{ color: "blue" }}
         type="submit"
-        onChange={() => PustCours(time)
+        onChange={() => PustTime(time)
         }>Login</ToggleButton>
 
     </form>}

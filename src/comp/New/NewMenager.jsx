@@ -3,10 +3,13 @@ import { ToggleButton, TextField } from "@mui/material"
 import { useState } from "react";
 import { PustMenager } from "../../redux/API/givenSubject";
 import { NewCourse } from "./NewCourse";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 //import { useForm } from "react-hook-form";
-export const NewMenager=({data})=>{
+export const NewMenager=()=>{
     debugger
+    const location = useLocation();
+    const data = location.state;
+
     const [UpDateMenager,setUpDateMenager]=useState(false);
     const [myerror,setMyerror]=useState({errorTz:" ",errorPun:" "});
     const [fmcourse, setfmcourc] = useState(false)
@@ -41,7 +44,7 @@ const [menager,setMenager]=useState({
     "tzGivenCourses": "string",
     "nameOfGivenCourses": "string",
     "phoneOfGivenCourses": "string",
-    "codeSubject": data
+    "codeSubject": 3
   })
  async function pust(){
     console.log(menager)
@@ -56,10 +59,15 @@ const [menager,setMenager]=useState({
     return(<div>
      
        {!fmcourse&& <form> 
-          <h1>טופס מנהל למקצוע {data}<Person></Person></h1>
+          <h id="h1">טופס מנהל למקצוע {data}<Person></Person></h>
           <label style={{color:"red"}}>{myerror.errorTz}</label>
           <br></br>
           {/* {UpDateCours&&<label>{data.Menager.tz}</label>} */}
+          <TextField          
+            type="text"
+            label="קוד מקצוע"
+            onChange={(e) => setMenager({...menager,codeSubject:e.target.value})}
+          ></TextField>       
           <TextField          
             type="text"
             label="ת.ז"

@@ -19,7 +19,7 @@ export const getAllSubject = createAsyncThunk(
     }
 )
 
-export const PutSubject = async (itemSubject) => {
+export const PoSubject = async (itemSubject) => {
     debugger
     console.log(itemSubject)
     axios.put(`${subjects_URL}/put`, itemSubject)

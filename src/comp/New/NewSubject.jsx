@@ -5,29 +5,31 @@ import { InputLabel, MenuItem, Select, TextField, ToggleButton } from "@mui/mate
 import { NewMenager } from "./NewMenager"
 import { stayl } from "../../comp/stayl.css"
 import axios from "axios"
-import { PustSubject } from "../../utils/subjects"
+import { PotSubject, PustSubject } from "../../utils/subjects"
 import { useSelector } from "react-redux"
-import { PotSubject, PutSubject } from "../../redux/API/subjects"
 import { useLocation, useNavigate } from "react-router-dom"
+import { PoSubject } from "../../redux/API/subjects"
 
 export const NewSubject = () => {
   debugger
   const location = useLocation();
-  const props = location.state;
-console.log("props   :  "+props)
-console.log("location   :  "+location)
-
+  const data = location.state;
+  const subjects = useSelector(store => store.subjects.subjects);
+  let props = null
+  for (var i = 0; i < subjects?.length; i++) {
+      if (subjects[i].codeSubject == data) {
+         props = subjects[i];
+      }
+  }
+debugger
   const allCategury = useSelector(s => s.subjects.sivogs.categries)
-  const [UpDateSubject, setUpDateSubject] = useState(false);
-  ifUpdate();
-
-
   const selected = ["נשים", "גברים", "נשים/גברים"];
   const [fmcourse, setfmcourc] = useState(false)
   const [finish, setFinish] = useState(false)
   const [other, setother] = useState(false)
   const [mnager, setMnager] = useState(false)
-  const [select, setSelect] = useState("")
+  const [selectM, setSelectM] = useState("")
+  const [selectQ, setSelectQ] = useState("")
   const [myerror, setMyError] = useState({ errorCategory: " ", errorName: " ", errorCity: " ", errorLoungth: " ", errorPun: " ", errorMin: " " })
   const [ok, setOk] = useState()
   const [result, setresult] = useState();
@@ -35,7 +37,7 @@ console.log("location   :  "+location)
   function okfunc() {
     debugger
     c++
-    if (UpDateSubject && c == 1) {
+    if (data && c == 1) {
       setMyError({ ...myerror, errorCategory: "", errorName: "", errorCity: "", errorLoungth: "", errorPun: "", errorMin: "" })
     }
     if (myerror.errorName == '' &&
@@ -47,14 +49,11 @@ console.log("location   :  "+location)
       return true;
     }
   }
-  function ifUpdate() {
-    if (props != null && !UpDateSubject)
-      setUpDateSubject(true)
-  }
+  
   function nu(){debugger
     if (result) {
           setFinish(true);
-          setMnager(true)
+          // nevaget("/NewMenager",{state:result});
         }
   }
   function n(){
@@ -68,30 +67,31 @@ console.log("location   :  "+location)
     debugger
     if (okfunc()) {
       debugger
-      if (UpDateSubject){
+      if (!data){
         debugger
-        setresult(await PutSubject(itemSubject))
+        setresult(await PotSubject(itemSubject))
         nu()    
       }
         
       else {
-        setresult(await PustSubject(itemSubject))
+        setresult(await PoSubject(itemSubject))
         n()
       }    
     }
     else setFinish(false);
+
   }
   const handleChangeCaterogy = (e) => {
     debugger
     if (e.target.value == "אחר") {
       setother(true)
     }
-    setSelect(e.target.value)
+    setSelectQ(e.target.value)
     setMyError({ ...myerror, errorCategory: '' })
     setItemSubject({ ...itemSubject, categury: e.target.value });
   }
   const handleChange = (e) => {
-    setSelect(e.target.value)
+    setSelectM(e.target.value)
     setMyError({ ...myerror, errorMin: '' })
     setItemSubject({ ...itemSubject, sortStudents: e.target.value });
     okfunc()
@@ -171,15 +171,15 @@ console.log("location   :  "+location)
       sGivenCourse:props ? props.sGivenCourse: []
     }
   )
-  const nevaget=useNavigate();
+  // const nevaget=useNavigate();
 
-  return (<div style={{ paddingLeft: "650px" }}>
+  return (<div id="newSub" style={{ paddingLeft: "650px" }}>
 
     <div id="newSubject">
       {!fmcourse &&
         !finish && !ok && <form id="newSubject">
-          <h1>טופס מקצוע<SubjectOutlined style={{ width: "10%", height: "15%" }}></SubjectOutlined></h1>
-          {UpDateSubject && <label>קוד {props.codeSubject}</label>}
+          <h id="h1">טופס מקצוע<SubjectOutlined style={{ width: "10%", height: "15%" }}></SubjectOutlined></h>
+          {data && <label>קוד {props.codeSubject}</label>}
           <br></br>
           {myerror?.errorName && <label>{myerror?.errorName}</label>}
           <TextField
@@ -199,7 +199,7 @@ console.log("location   :  "+location)
           <Select
             labelId="demo-simple-select-label"
             id="demo-simple-select"
-            value={select|| (UpDateSubject && props.sortStudents) }
+            value={selectM||data&&itemSubject.sortStudents}
             label="sortStudent"
             style={{ width: "18%" }}
             onChange={handleChange}>
@@ -246,7 +246,7 @@ console.log("location   :  "+location)
           {!other ? <Select
             labelId="demo-simple-select-label"
             id="demo-simple-select"
-            value={select || (UpDateSubject && (props.categury == "null" ? "" : props.categury))}
+            value={selectQ||data&&itemSubject.categury}
             label="kategory"
             style={{ width: "18%" }}
             onChange={handleChangeCaterogy}>
@@ -271,7 +271,6 @@ console.log("location   :  "+location)
             error={myerror?.errorLoungth}
             value={itemSubject.lengthOf}//UpDateSubject && props.lengthOf || 
           >
-            {UpDateSubject && props.lengthOf}
           </TextField>
 
           <br></br>
@@ -306,7 +305,7 @@ console.log("location   :  "+location)
           <br></br>
           <br></br>
           {/* {myerror.errorPun=""&&  */}
-          <ToggleButton
+          {/* <ToggleButton
             style={{ color: "blue" }}
             onClick={() => {
               nologin()
@@ -314,26 +313,26 @@ console.log("location   :  "+location)
               debugger
               nevaget('/NewCourse',{state:result})
             }
-            }>הוסף קורס</ToggleButton>
-          <ToggleButton
+            }>הוסף קורס</ToggleButton> */}
+         {!data&& <ToggleButton
             style={{ color: "blue" }}
             onClick={() => {
               nologin()
               setMnager(true)
             }
-            }>הוסף פרטי מנהל</ToggleButton>
-          <ToggleButton
+            }>הוסף פרטי מנהל</ToggleButton>}
+      {data&&<ToggleButton
             style={{ color: "blue" }}
             onClick={nologin}
-          >דלג לשמירה</ToggleButton>
+          > שמור</ToggleButton>}
 
         </form>}
       {!finish && !ok && <p style={{ color: "red" }}>יש לסיים למלא את הפרטים הניצרכים כנדרש</p>}
-      {fmcourse && finish && <NewCourse data={result} />}
-      {!(result > 0) && finish && <p>הוכנסו נתונים שגוים😢</p>}
+      {/* {fmcourse && finish && <NewCourse data={result} />} */}
+      {/* {!(result > 0) && finish && <p>הוכנסו נתונים שגוים😢</p>} */}
 
-      {mnager && ok && <NewMenager />}
-      {fmcourse && ok && <NewCourse />}
+      {((mnager && ok) || finish)&&<NewMenager></NewMenager>}
+      {/* {fmcourse && ok && <NewCourse />} */}
 
     </div>
 

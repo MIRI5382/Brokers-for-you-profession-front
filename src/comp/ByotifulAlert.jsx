@@ -1,15 +1,10 @@
-import { Box, Button } from "@mui/material"
+import { Box, Button, Dialog } from "@mui/material"
 import { useEffect, useState } from "react"
 
 export const ByotyfulAlert = (props) => {
     debugger   
    
     const [closlabl, setcloslabl] = useState(false)
-    // if(closlabl)closlabl=false
-    // useEffect(() => {
-       
-    // }, [closlabl])
-
     return (<>
    
     {console.log("closlabl "+closlabl)}
@@ -39,14 +34,14 @@ export const ByotyfulAlert = (props) => {
            }}
         >❌</Button>
             <div>
-                <h1>{props.message}</h1>
+                <h>{props.message}</h>
             </div></Box>}
     </>)
 }
 
 export const BeforDelete=()=>{
     return(<>
-    <Box
+    <Dialog
     sx={{
         position: "absolute",
         top: "50%",
@@ -71,6 +66,6 @@ export const BeforDelete=()=>{
         <Button>ממש לא</Button>
 
 
-    </Box>
+    </Dialog>
     </>)
 }

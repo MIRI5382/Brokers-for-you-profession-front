@@ -8,12 +8,15 @@ import { Inscribed } from "../tables/Inscribed";
 import { Menager } from "../tables/Menager";
 import { ShowTest } from "../Tast/ShowTest";
 import { setIsGiveSubject } from "../../redux/slices/subjectsSlice";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import { ByotyfulAlert } from "../ByotifulAlert";
 
-export const IgiveSubject=({props})=>{
+export const IgiveSubject=()=>{
+    const location = useLocation();
+    const props = location.state;
     const [ishos, setshosg] = useState()
     const [s,setS]=useState(null);
-    const [cours, setcours] = useState()
+    const [cours, setcours] = useState(true)
     const [time, settim] = useState()
     const [i, seti] = useState()
     const [inscribed, setinscribed] = useState(false)
@@ -34,7 +37,7 @@ export const IgiveSubject=({props})=>{
     myI.push(props);
     fullmyS()
     function fullmyS() { 
-    for (let i = 0; i < subjects.length; i++) {  
+    for (let i = 0; i < subjects?.length; i++) {  
       subjects[i]?.sGivenCourse?.map(s=>s.tzGivenCourses == props.tzGivenCourses
         &&myS.push(subjects[i])
         &&myC.push(subjects[i].sCourses) 
@@ -45,7 +48,26 @@ export const IgiveSubject=({props})=>{
  }
    
     
-    const ihear = ["מקצוע", "קורסים", "זמנים", "פרטים אישים","נרשמים"]
+    const ihear = ["מקצוע", "קורסים", "פרטים אישים","נרשמים"]
+    function movToCours(c){
+        debugger
+        navigat('/ShowCours',{ state: c[0].codeSubject})
+    }
+   
+    function UpDateSubject(a){
+        debugger
+       navigat('/TablShowItem',{ state: a.codeSubject});
+    }
+    // function movToTime(z){
+    //     debugger
+    //     if(z?.length!=0)
+    //         navigat('/ShowTime',{ state: z[0].codeCourse});
+    // }
+    function movToInscribed(z){
+        debugger
+        // if(z.length!=0)
+            navigat('/ShowInscribed',{ state: z});
+    }
     function setshow() {
         debugger
         if (ishos == "מקצוע")
@@ -56,20 +78,14 @@ export const IgiveSubject=({props})=>{
            )      
         else if (ishos == "קורסים")
         {
-            setcours(true);
-            setS(false);
-            settim(false);
-            seti(false);
-            setinscribed(false);
+            if(myC[0].length!=0)
+               myC?.map(c=> movToCours(c)) 
+            else setcours(false)
         }          
-        else if (ishos == "זמנים")
-        {
-            settim(true);
-            setS(false);
-            setcours(false);
-            seti(false);
-            setinscribed(false);
-        }      
+        // else if (ishos == "זמנים")
+        // {
+        //      myT?.map(m=>m.map(z=>movToTime(z)))
+        // }      
         else if (ishos == "פרטים אישים")
         {
             seti(true);
@@ -80,21 +96,14 @@ export const IgiveSubject=({props})=>{
         }      
         else if (ishos == "נרשמים")
         {
-            setinscribed(true);
-            setS(false);
-            setcours(false);
-            settim(false);
-            seti(false);
+            myIn?.map(i=>movToInscribed(i[0].inscribedSubjectCode))
         }
             
     }
-    function UpDateSubject(a){
-        debugger
-       navigat('/TablShowItem',{ state: a});
-    }
+    
 
 
-   return(<>
+   return(<div style={{direction:"rtl",paddingRight:"23%",paddingTop:"3%"}}>
         {props&&<p>שלום ל {props.nameOfGivenCourses}</p>}
 
         {!ishos&&<InputLabel id="demo-simple-select-label">צפה ב </InputLabel>}
@@ -115,15 +124,11 @@ export const IgiveSubject=({props})=>{
             onClick={()=>
                 setshow()}
         >החל צפיה</Button>
-
-
-{/* {s&&myS.map(a=><TablShowItem props={a}></TablShowItem>)} */}
-{cours&& myC?.map(c=><Courss props={c}></Courss>)}
-{time && myT?.map(m=>m.map(z=><Times t={z}></Times>))}
+{!cours && <ByotyfulAlert message={"אין קורסים 😪"}></ByotyfulAlert>}
 {i &&<Menager props={myI}></Menager>}
-{inscribed &&myIn?.map(i=><Inscribed props={i}></Inscribed>)}
+
 {/* {test && myTest?.map(t=><ShowTest props={t}></ShowTest>)} */}
     
    
-    </>)
+    </div>)
 }

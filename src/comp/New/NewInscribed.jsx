@@ -3,9 +3,15 @@ import { InputLabel, MenuItem, Select, TextField, ToggleButton } from "@mui/mate
 import React, { useState } from "react"
 import { postIncrbed } from "../../redux/API/inscribed";
 import { ShowTest } from "../Tast/ShowTest";
+import { useLocation } from "react-router-dom";
+import { stayl } from "../../comp/stayl.css"
 
 export const NewInscribed = ({ data }) => {
   debugger
+  
+const location = useLocation();
+ data = location.state;
+
   const [UpDateInscribed, setUpDateInscribed] = useState(false);
   const [myerror, setMyError] = useState({ errorPun: " ", errorTz: " ", errorName: " ", errorAge: " ", errorMin: " " });
   const [nofinish, setFinish] = useState();
@@ -114,9 +120,9 @@ export const NewInscribed = ({ data }) => {
     "tests": "yes"
   })
   return (<>
-    <div>
+    <div style={{paddingLeft:"600px"}}>
       {!nofinish&&<form style={{ paddingRight: "23%" }}>
-        <h1><PersonOutlined style={{ width: "10%", height: "15%" }}></PersonOutlined>טופס רישום למקצוע {data.subjectName}</h1>
+        <h id="h1"><PersonOutlined style={{ width: "10%", height: "15%" }}></PersonOutlined>טופס רישום למקצוע {data.subjectName}</h>
         {UpDateInscribed && <label>{data.Inscribed.tz}</label>}
         <label style={{ color: "red" }}>{myerror.errorTz}</label>
         <br></br>

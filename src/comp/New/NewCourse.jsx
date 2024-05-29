@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { NewTime } from "./NewTime"
+import { stayl } from "../../comp/stayl.css"
 import { Button, InputLabel, Select, TextField } from "@mui/material"
 import { Add, CheckBox, LibraryBooks } from "@mui/icons-material"
 import { MenuItem } from "@mui/material"
@@ -7,11 +7,27 @@ import { ToggleButton } from "@mui/material"
 import { Link, useLocation } from "react-router-dom"
 import { PustCours, putCors } from "../../redux/API/courss"
 import { NewMenager } from "./NewMenager"
-import { useDispatch } from "react-redux"
+import { useDispatch, useSelector } from "react-redux"
 import { setIsGiveSubject } from "../../redux/slices/subjectsSlice"
+import { NewTime } from "./NewTime"
 export const NewCourse = () => {
+  debugger
   const location = useLocation();
   const data = location.state;
+  let props = null
+  const subjects = useSelector(store => store.subjects.subjects);
+  fullp()
+  function fullp() {
+    if (data > 0) {
+      for (var i = 0; i < subjects?.length; i++) {
+        for (var j = 0; j < subjects[i].sCourses.length ; j++) {
+          if (subjects[i].sCourses[j].codeCourse == data) 
+              props = subjects[i].sCourses[j];
+        }
+      }     
+    }
+  }
+
 
   const [myerror, setMyError] = useState({ errorName: " ", errorStart: " ", errorEnd: " ", errorSor: " " });
   const valiN = (values) => {
@@ -67,10 +83,10 @@ export const NewCourse = () => {
     setCours({ ...cours, numQuality: e.target.value });
     noError()
   }
-  let e=0
+  let e = 0
   function noError() {
-    if(data&&e==0) 
-       setMyError({ errorName: "", errorStart: "", errorEnd: "", errorSor: "" })
+    if (data && e == 0)
+      setMyError({ errorName: "", errorStart: "", errorEnd: "", errorSor: "" })
     if (myerror.errorEnd == '' &&
       myerror.errorName == '' &&
       myerror.errorSor == '' &&
@@ -92,26 +108,32 @@ export const NewCourse = () => {
     }
     else setCanContinu(true);
   }
+  debugger
   const [cours, setCours] = useState({
 
-    codeCourse: data != null ? data.codeCourse : 0,
-    codeSubject: data != null ? data.codeSubject : data,
-    nameOfCourse: data != null ? data.nameOfCourse : "string",
-    dateOfCourseStart: data != null ? data.dateOfCourseStart : "2024-04-01T10:52:38.173Z",
-    dateOfCourseEnd: data ? data.dateOfCourseEnd : "2024-04-01T10:52:38.173Z",
-    numQuality: data ? data.numQuality : 0,
-    sortCourse: data ? data.sortCourse : "digital",
-    times: data ? data.times : []
+    codeCourse: (data && data != null) ? data : 0,
+    codeSubject: data != null ? props.codeSubject : data,
+    nameOfCourse: data != null ? props.nameOfCourse : "string",
+    dateOfCourseStart: data != null ? props.dateOfCourseStart : "2024-04-01T10:52:38.173Z",
+    dateOfCourseEnd: data ? props.dateOfCourseEnd : "2024-04-01T10:52:38.173Z",
+    numQuality: data ? props.numQuality : 0,
+    sortCourse: data ? props.sortCourse : "digital",
+    times: data ? props.times : []
   })
-
+  debugger
   return (<>
     <div style={{ border: "2%", borderRadius: "4%", borderColor: "black" }}>
-      {!time && !mnager && <h1>טופס קורס</h1>}
-      {!time && !mnager && <LibraryBooks style={{ width: "8%", height: "12%" }}></LibraryBooks>}
-      {!time && !mnager && (!agen || agen) && <form component="form" >
-        {data && <label>קורס למקצוע בקוד{data.codeCourse}</label>}
+      <h1>טופס קורס</h1>
+      <LibraryBooks style={{ width: "8%", height: "12%" }}></LibraryBooks>
+      <form component="form" >
+        {props && <label>קורס למקצוע בקוד{data}</label>}
         <br></br>
         <br></br>
+        <TextField
+          type="text"
+          label="קוד מקצוע"
+          onChange={(e) => setCours({ ...cours, codeSubject: e.target.value })}
+        ></TextField>
         <label style={{ color: "red" }}>{myerror.errorName}</label>
         <TextField
           type="text"
@@ -176,37 +198,29 @@ export const NewCourse = () => {
         </Select>
         <br></br>
         <br></br>
-        <ToggleButton
-          style={{ color: "blue" }}
-          onClick={() => {
-            noError()
-            setMnager(true)
-          }
-          }>הוסף פרטי מנהל</ToggleButton>
-        <ToggleButton
+        {!data && <ToggleButton
           style={{ color: "blue" }}
           onClick={() => {
             setTime(true);
-            noError()
+            login()
           }}> <Add></Add> זמנים</ToggleButton>
+          && <ToggleButton
+            style={{ color: "blue" }}
+            onClick={() => {
+              setAgen(true);
+              login()
+            }}> <Add></Add> קורס</ToggleButton>}
         <ToggleButton
           style={{ color: "blue" }}
           onClick={() => {
-            setAgen(true);
-            noError()
-          }}> <Add></Add> קורס</ToggleButton>
-        <ToggleButton
-          style={{ color: "blue" }}
-          onClick={() => {
-            setOk(true);
+            debugger
             login()
           }}>אשר</ToggleButton>
 
         {!canContinu &&
           <p style={{ color: "red" }}>יש לסיים למלא את הפרטים הניצרכים כנדרש</p>}
-      </form>}
-      {mnager && <NewMenager />}
-
+      </form>
+      {time && <NewTime props={result}></NewTime>}
     </div>
   </>)
 }

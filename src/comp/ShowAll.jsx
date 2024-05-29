@@ -42,9 +42,10 @@ export const ShowAll = ({props}) => {
     })
     const mov = []
     function tablShowItem(p){
-        nevigrt("/TablShowItem",{state:p})
+        debugger
+        nevigrt("/TablShowItem",{state:p.codeSubject})
     }
-    return (<div style={{ direction: "rtl" }}>
+    return (<div id="showAll" style={{ direction: "rtl" }}>
         {subjects && subjects.length > 0 &&
              <div style={{display: "flex",flexWrap: "wrap"}}>
                 {subjects?.map(x =>
@@ -52,8 +53,9 @@ export const ShowAll = ({props}) => {
                     <div id="allSubject">
                        { 
                         <Button
+                            id="bSowAll"
                             onClick={() => setmovToTable({ x })}
-                            style={{ display: "flex", backgroundColor: "cadetblue", color: "burlywood", fontSize: "25px" }}
+                            sx={{ display: "flex", fontSize: "25px",backgroundColor:"blanchedalmond" }}
                         >{x.subjectName}{console.log({x})}
                         </Button>}
                    </div>
